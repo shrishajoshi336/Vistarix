@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --ivory: #faf6ea;
+  --ivory-raised: #fffcf2;
+  --ivory-deep: #efe8d6;
+  --rule: #d9d0bb;
+  --ink: #0f1c36;
+  --ink-soft: #4b5568;
+  --brass: #b08a3e;
+  --red-pen: #b5412c;
+}
+
+body {
+  background-color: var(--ivory);
+  color: var(--ink);
+  font-variant-numeric: lining-nums tabular-nums;
+}

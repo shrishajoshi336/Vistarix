@@ -1,0 +1,9 @@
+node_modules/
+.next/
+frontend/.next/
+frontend/next-env.d.ts
+backend/.venv/
+package-lock.json
+frontend/package-lock.json
+frontend/playwright-report/
+frontend/test-results/

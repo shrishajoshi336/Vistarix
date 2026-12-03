@@ -1,0 +1,28 @@
+{
+  "name": "vistarix-monorepo",
+  "private": true,
+  "scripts": {
+    "prepare": "husky",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "lint:frontend": "npm --prefix frontend run lint",
+    "typecheck:frontend": "npm --prefix frontend run typecheck",
+    "test:frontend": "npm --prefix frontend run test",
+    "build:frontend": "npm --prefix frontend run build",
+    "format:check": "prettier --check \"frontend/**/*.{ts,tsx,css,mjs,json}\" \"docs/**/*.md\"",
+    "format:write": "prettier --write \"frontend/**/*.{ts,tsx,css,mjs,json}\" \"docs/**/*.md\""
+  },
+  "devDependencies": {
+    "husky": "9.1.7",
+    "lint-staged": "15.5.2",
+    "prettier": "3.10.2"
+  },
+  "lint-staged": {
+    "frontend/**/*.{ts,tsx,mjs,css,json}": [
+      "prettier --write"
+    ],
+    "backend/**/*.py": [
+      "backend/.venv/Scripts/ruff.exe check --fix",
+      "backend/.venv/Scripts/ruff.exe format"
+    ]
+  }
+}
