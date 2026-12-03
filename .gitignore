@@ -28,11 +28,14 @@ htmlcov/
 .env
 .env.local
 .env.*.local
+.env.prod
 frontend/.env
 frontend/.env.local
 frontend/.env.*.local
+frontend/.env.prod
 backend/.env
 backend/.env.local
+backend/.env.prod
 
 # Logs & temporary files
 *.log

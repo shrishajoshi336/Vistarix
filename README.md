@@ -31,7 +31,7 @@ Production monorepo for **Vistarix Consulting Services (VCS)** (`Accounting | Ta
 docker compose up -d
 ```
 
-*(If Docker is unavailable locally, set `USE_MOCK_DB=true` in `backend/.env` for an in-memory mock MongoDB during local testing.)*
+_(If Docker is unavailable locally, set `USE_MOCK_DB=true` in `backend/.env` for an in-memory mock MongoDB during local testing.)_
 
 ### 2. Backend Setup
 
@@ -50,7 +50,7 @@ Provision the single admin user (or reset password):
 python -m app.scripts.create_admin
 ```
 
-*(Optional, local development only)* Seed demo blog post, PDF resource, and enquiry:
+_(Optional, local development only)_ Seed demo blog post, PDF resource, and enquiry:
 
 ```bash
 python -m app.scripts.seed_local
@@ -83,6 +83,9 @@ See `frontend/.env.example` and `backend/.env.example` for every variable and de
 - **Frontend**: `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`, `npm run test:e2e`, `npm audit --audit-level=high`
 - **Formatting**: `npm run format:check` (from repo root)
 
-## Deployment
+## Documentation & Deployment
 
-Follow [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for MongoDB Atlas, Cloudinary, Resend/Brevo email, Cloudflare Turnstile, Render, Vercel, and custom domain configuration.
+- **First-Time Local & Live Setup (`vistarix.in` + `vistarix.onrender.com`):** [docs/FIRST_TIME_SETUP.md](docs/FIRST_TIME_SETUP.md)
+- **Admin Console Operating Manual:** [docs/ADMIN_GUIDE.md](docs/ADMIN_GUIDE.md)
+- **Production Deployment Runbook:** [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+- **Owner Review Checklists:** [docs/CONTENT_REVIEW.md](docs/CONTENT_REVIEW.md), [docs/SEO_LAUNCH_CHECKLIST.md](docs/SEO_LAUNCH_CHECKLIST.md), [docs/DECISIONS.md](docs/DECISIONS.md)
