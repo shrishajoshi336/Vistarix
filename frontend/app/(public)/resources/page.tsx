@@ -4,17 +4,20 @@ import { ContactBand } from "@/components/sections/ContactBand";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { DoubleUnderline } from "@/components/ui/DoubleUnderline";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getPublicDocuments } from "@/lib/api-server";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Resources & Checklists",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Resources & PDF Checklists",
   description:
     "Downloadable PDF checklists and guides from Vistarix Consulting Services in Bengaluru.",
-  alternates: { canonical: "/resources" },
-};
+  path: "/resources",
+  eyebrow: "RESOURCES · PDF",
+});
 
 function formatFileSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -28,6 +31,12 @@ export default async function ResourcesPage() {
 
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Resources", path: "/resources" },
+        ])}
+      />
       <section className="mx-auto max-w-[1200px] px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-24">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Resources" }]} />
 

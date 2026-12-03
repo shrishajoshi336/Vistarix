@@ -3,20 +3,29 @@ import Link from "next/link";
 import { ContactBand } from "@/components/sections/ContactBand";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { DoubleUnderline } from "@/components/ui/DoubleUnderline";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CLIENT_SEGMENTS, WHO_WE_SERVE_CLOSING, WHO_WE_SERVE_INTRO } from "@/content/segments";
 import { getServiceBySlug } from "@/content/services";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Who We Serve",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Who We Serve in Bengaluru",
   description:
-    "Financial, accounting, taxation and compliance support in Bengaluru for Proprietorship Businesses, Partnership Firms, MSMEs, Startups & Entrepreneurs and Private Limited Companies.",
-  alternates: { canonical: "/who-we-serve" },
-};
+    "Accounting, tax and compliance support in Bengaluru for Proprietorships, Partnership Firms, MSMEs, Startups and Private Limited Companies.",
+  path: "/who-we-serve",
+  eyebrow: "CLIENT SEGMENTS",
+});
 
 export default function WhoWeServePage() {
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Who We Serve", path: "/who-we-serve" },
+        ])}
+      />
       <section className="mx-auto max-w-[1200px] px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-24">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Who We Serve" }]} />
 

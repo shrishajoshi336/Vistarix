@@ -6,6 +6,7 @@ import { LedgerIndex } from "@/components/sections/LedgerIndex";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { Button } from "@/components/ui/Button";
 import { DoubleUnderline } from "@/components/ui/DoubleUnderline";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { Logo } from "@/components/ui/Logo";
 import { RedPenMark } from "@/components/ui/RedPenMark";
 import { HairlineRule, HeadlineReveal, Reveal } from "@/components/ui/Reveal";
@@ -14,18 +15,27 @@ import { HOME_COPY, HOW_WE_WORK_STEPS, WHY_CHOOSE_POINTS } from "@/content/about
 import { HOME_FAQS } from "@/content/faqs";
 import { CLIENT_SEGMENTS, WHO_WE_SERVE_CLOSING, WHO_WE_SERVE_INTRO } from "@/content/segments";
 import { SERVICES } from "@/content/services";
+import {
+  buildFaqPageJsonLd,
+  buildOrganizationAndServiceJsonLd,
+  buildPageMetadata,
+} from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: `${SITE_CONFIG.name} | Accounting, Tax & Compliance in Bengaluru`,
+export const metadata: Metadata = buildPageMetadata({
+  title: "Vistarix Consulting Services | Bengaluru Finance & Tax",
   description:
-    "Accounting, bookkeeping, GST registration and return filing, TDS, MIS reporting, payroll, ITR, Professional Tax and business registration support in Bengaluru.",
-  alternates: { canonical: "/" },
-};
+    "Accounting, bookkeeping, GST registration and return filing, TDS, MIS, payroll, ITR, Professional Tax and business registration support in Bengaluru.",
+  path: "/",
+  eyebrow: "BENGALURU · ACCOUNTING & COMPLIANCE",
+  absoluteTitle: true,
+});
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={buildOrganizationAndServiceJsonLd()} />
+      <JsonLd data={buildFaqPageJsonLd(HOME_FAQS)} />
       {/* 1. Hero */}
       <section
         aria-labelledby="home-hero-heading"

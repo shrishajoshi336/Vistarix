@@ -5,17 +5,20 @@ import { ContactBand } from "@/components/sections/ContactBand";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { DoubleUnderline } from "@/components/ui/DoubleUnderline";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getPublishedPosts } from "@/lib/api-server";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Blog & Notes",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Blog & Finance Notes",
   description:
-    "Updates and practical notes on bookkeeping, GST, TDS, payroll, and compliance from Vistarix Consulting Services in Bengaluru.",
-  alternates: { canonical: "/blog" },
-};
+    "Practical notes on bookkeeping, GST, TDS, payroll, and compliance from Vistarix Consulting Services in Bengaluru.",
+  path: "/blog",
+  eyebrow: "BLOG · VCS",
+});
 
 const DEFAULT_CATEGORIES = [
   "Accounting",
@@ -57,6 +60,12 @@ export default async function BlogIndexPage({
 
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Blog", path: "/blog" },
+        ])}
+      />
       <section className="mx-auto max-w-[1200px] px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-24">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Blog" }]} />
 

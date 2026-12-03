@@ -2,22 +2,31 @@ import type { Metadata } from "next";
 import { ContactBand } from "@/components/sections/ContactBand";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { DoubleUnderline } from "@/components/ui/DoubleUnderline";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { RedPenMark } from "@/components/ui/RedPenMark";
 import { HairlineRule, Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ABOUT_COPY } from "@/content/about";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "About Us",
+export const metadata: Metadata = buildPageMetadata({
+  title: "About Us in Bengaluru",
   description:
-    "Learn about Vistarix Consulting Services in Hanumanthanagar, Banashankari, Bengaluru — our mission, values, and approach to accounting, tax, and compliance support.",
-  alternates: { canonical: "/about" },
-};
+    "Vistarix Consulting Services in Hanumanthanagar, Banashankari, Bengaluru — our mission, values, and approach to accounting, tax, and compliance.",
+  path: "/about",
+  eyebrow: "ABOUT VCS",
+});
 
 export default function AboutPage() {
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ])}
+      />
       <section className="mx-auto max-w-[1200px] px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-20">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About" }]} />
 

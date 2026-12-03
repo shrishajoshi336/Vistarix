@@ -7,9 +7,16 @@ import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { DoubleUnderline } from "@/components/ui/DoubleUnderline";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { RedPenMark } from "@/components/ui/RedPenMark";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getServiceBySlug, SERVICES } from "@/content/services";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqPageJsonLd,
+  buildPageMetadata,
+  buildServiceJsonLd,
+} from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 interface ServicePageProps {
@@ -26,11 +33,12 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   if (!service) {
     return { title: "Service Not Found" };
   }
-  return {
+  return buildPageMetadata({
     title: service.seo.title,
     description: service.seo.description,
-    alternates: { canonical: `/services/${service.slug}` },
-  };
+    path: `/services/${service.slug}`,
+    eyebrow: service.shortCode,
+  });
 }
 
 export default async function ServiceDetailPage({ params }: ServicePageProps) {
@@ -47,6 +55,15 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+          { name: service.title, path: `/services/${service.slug}` },
+        ])}
+      />
+      <JsonLd data={buildServiceJsonLd(service)} />
+      <JsonLd data={buildFaqPageJsonLd(service.faqs)} />
       <article>
         <section className="mx-auto max-w-[1200px] px-5 pt-10 pb-14 sm:px-8 sm:pt-14 sm:pb-18">
           <Breadcrumbs

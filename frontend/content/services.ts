@@ -265,7 +265,7 @@ export const SERVICES: readonly ServiceItem[] = [
     ],
     relatedSlugs: ["income-tax-itr", "accounting-bookkeeping"],
     seo: {
-      title: "TDS Return Filing & Compliance Support in Bengaluru",
+      title: "TDS Return Filing & Compliance in Bengaluru",
       description:
         "Quarterly TDS return preparation and filing, TDS payment assistance, and TDS correction support for businesses in Bengaluru.",
     },
@@ -429,7 +429,7 @@ export const SERVICES: readonly ServiceItem[] = [
     ],
     relatedSlugs: ["professional-tax", "tds-services"],
     seo: {
-      title: "Payroll, PF & ESI Compliance Services in Bengaluru",
+      title: "Payroll, PF & ESI Compliance in Bengaluru",
       description:
         "Monthly payroll processing, payslip preparation, attendance records, and PF & ESI registration and return assistance in Bengaluru.",
     },
@@ -513,7 +513,7 @@ export const SERVICES: readonly ServiceItem[] = [
     ],
     relatedSlugs: ["tds-services", "accounting-bookkeeping"],
     seo: {
-      title: "Income Tax Return (ITR) Filing Assistance in Bengaluru",
+      title: "Income Tax Return (ITR) Filing in Bengaluru",
       description:
         "Individual, salaried, proprietorship, and freelancer ITR filing assistance, AIS & Form 26AS verification, and capital gains reporting in Bengaluru.",
     },
@@ -592,7 +592,7 @@ export const SERVICES: readonly ServiceItem[] = [
     ],
     relatedSlugs: ["payroll-employee-compliance", "business-registration"],
     seo: {
-      title: "Professional Tax Registration & Filing in Bengaluru",
+      title: "Professional Tax Filing in Bengaluru",
       description:
         "Professional Tax registration assistance, monthly and annual PT returns, payment assistance, and compliance support in Bengaluru.",
     },
@@ -676,7 +676,7 @@ export const SERVICES: readonly ServiceItem[] = [
     ],
     relatedSlugs: ["gst-services", "professional-tax"],
     seo: {
-      title: "Business Registration, Udyam & Licence Support in Bengaluru",
+      title: "Business Registration & Udyam in Bengaluru",
       description:
         "Udyam (MSME), Shop and Establishment, trade licence, PAN/TAN, IEC, FSSAI, and proprietorship/partnership registration support in Bengaluru.",
     },

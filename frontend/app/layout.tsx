@@ -33,11 +33,11 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${SITE_CONFIG.name} | Bengaluru Financial Consulting`,
-    template: `%s | ${SITE_CONFIG.name}`,
+    default: `${SITE_CONFIG.name} | Bengaluru Finance & Tax`,
+    template: `%s | ${SITE_CONFIG.wordmark.charAt(0)}${SITE_CONFIG.wordmark.slice(1).toLowerCase()}`,
   },
   description:
-    "Business and financial consulting in Bengaluru: accounting, bookkeeping, GST, TDS, MIS reporting, payroll, ITR, Professional Tax and registration assistance.",
+    "Accounting, bookkeeping, GST, TDS, MIS reporting, payroll, ITR, Professional Tax and business registration support in Bengaluru.",
   applicationName: SITE_CONFIG.name,
   icons: {
     icon: [{ url: "/brand/favicon.ico" }],

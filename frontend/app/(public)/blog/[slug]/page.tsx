@@ -4,8 +4,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContactBand } from "@/components/sections/ContactBand";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { Prose } from "@/components/ui/Prose";
 import { getPublishedPostBySlug, getPublishedPosts } from "@/lib/api-server";
+import { buildBlogPostingJsonLd, buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -28,18 +30,15 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   if (!post) {
     return { title: "Article Not Found" };
   }
-  return {
-    title: post.title,
+  return buildPageMetadata({
+    title: post.title.slice(0, 49),
     description: post.excerpt.slice(0, 155),
-    alternates: { canonical: `/blog/${post.slug}` },
-    openGraph: {
-      type: "article",
-      title: post.title,
-      description: post.excerpt.slice(0, 155),
-      publishedTime: post.published_at ?? undefined,
-      modifiedTime: post.updated_at,
-    },
-  };
+    path: `/blog/${post.slug}`,
+    eyebrow: post.category,
+    type: "article",
+    publishedTime: post.published_at ?? undefined,
+    modifiedTime: post.updated_at,
+  });
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
@@ -54,6 +53,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Blog", path: "/blog" },
+          { name: post.title, path: `/blog/${post.slug}` },
+        ])}
+      />
+      <JsonLd data={buildBlogPostingJsonLd(post)} />
       <article className="mx-auto max-w-[1200px] px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-24">
         <Breadcrumbs
           items={[
