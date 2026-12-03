@@ -66,7 +66,7 @@ cd d:\satish\backend
    ```powershell
    uvicorn app.main:app --reload --port 8000
    ```
-   Verify in browser: `http://127.0.0.1:8000/api/v1/health` should show `{"status":"ok","database":"connected"}` (or `"mock"`).
+   Verify in browser: `http://127.0.0.1:8000/api/v1/health` should show `{"status":"ok","database":"ok"}`.
 
 ### Step 3 — Run the Frontend (`frontend/`)
 
@@ -191,7 +191,7 @@ Complete these 4 external dashboards before pasting values into `backend/.env.pr
 
 Once both services are live on `https://vistarix.in` and `https://vistarix.onrender.com`, test in order:
 
-- [ ] Open `https://vistarix.in/api/v1/health` → must return `{"status":"ok","database":"connected"}` (proves Vercel → Render proxy and MongoDB Atlas connection both work).
+- [ ] Open `https://vistarix.in/api/v1/health` → must return `{"status":"ok","database":"ok"}` (proves Vercel → Render proxy and MongoDB Atlas connection both work).
 - [ ] Open `https://vistarix.in/_styleguide` → must return **404** (development styleguide is hidden in production).
 - [ ] Click phone link (`+91 81235 12929`) and WhatsApp button on mobile/desktop to confirm expected behaviour.
 - [ ] Submit a real test enquiry on `https://vistarix.in/contact` (use a test email address you own):

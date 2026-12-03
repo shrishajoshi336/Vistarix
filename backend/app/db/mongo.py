@@ -1,11 +1,12 @@
 """MongoDB / Beanie connection lifecycle with optional mock engine for isolated tests."""
 
+import inspect
 import logging
 from typing import Any
 
 import mongomock_motor
 from beanie import Document, init_beanie
-from motor.motor_asyncio import AsyncIOMotorClient
+from pymongo import AsyncMongoClient
 
 from app.core.settings import Settings
 from app.models.admin import Admin
@@ -45,19 +46,22 @@ def get_document_models() -> list[type[Document]]:
 
 
 async def init_db(settings: Settings) -> Any:
-    """Initialise Motor or mongomock-motor client and Beanie ODM."""
+    """Initialise PyMongo AsyncMongoClient (Beanie 2.2+) or mock client."""
     global _db_client
     if settings.use_mock_db:
         _ensure_mock_motor_compat()
         client: Any = mongomock_motor.AsyncMongoMockClient()
         logger.info("Initialised in-memory mock MongoDB for testing")
     else:
-        client = AsyncIOMotorClient(
+        client = AsyncMongoClient(
             settings.mongodb_uri,
             serverSelectionTimeoutMS=5000,
             tz_aware=True,
         )
-        logger.info("Connected Motor client to MongoDB database %s", settings.mongodb_db_name)
+        logger.info(
+            "Initialised PyMongo AsyncMongoClient for database %s",
+            settings.mongodb_db_name,
+        )
 
     database = client[settings.mongodb_db_name]
     await init_beanie(database=database, document_models=get_document_models())
@@ -71,7 +75,9 @@ async def close_db() -> None:
     if _db_client is not None:
         close_fn = getattr(_db_client, "close", None)
         if callable(close_fn):
-            close_fn()
+            result = close_fn()
+            if inspect.isawaitable(result):
+                await result
         _db_client = None
 
 
