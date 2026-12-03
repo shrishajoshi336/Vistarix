@@ -1,8 +1,5 @@
-"use client";
-
 import { MessageCircle, Phone, Send } from "lucide-react";
 import Link from "next/link";
-import { trackEvent } from "@/lib/analytics";
 import { getWhatsAppHref, isWhatsAppEnabled, SITE_CONFIG } from "@/lib/site-config";
 
 export function MobileActionBar() {
@@ -19,7 +16,8 @@ export function MobileActionBar() {
       >
         <a
           href={SITE_CONFIG.phone.href}
-          onClick={() => trackEvent("phone_click", { location: "mobile_bar" })}
+          data-analytics-event="phone_click"
+          data-analytics-location="mobile_bar"
           className="flex min-h-[52px] items-center justify-center gap-2 px-3 text-sm font-medium text-ink transition-colors hover:bg-ivory-deep"
         >
           <Phone className="h-4 w-4" aria-hidden="true" />
@@ -31,7 +29,8 @@ export function MobileActionBar() {
             href={getWhatsAppHref()}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent("whatsapp_click", { location: "mobile_bar" })}
+            data-analytics-event="whatsapp_click"
+            data-analytics-location="mobile_bar"
             className="flex min-h-[52px] items-center justify-center gap-2 px-3 text-sm font-medium text-ink transition-colors hover:bg-ivory-deep"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />

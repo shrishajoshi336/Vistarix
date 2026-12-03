@@ -1,9 +1,6 @@
-"use client";
-
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
 import { SERVICES } from "@/content/services";
-import { trackEvent } from "@/lib/analytics";
 import { getWhatsAppHref, isWhatsAppEnabled, SITE_CONFIG } from "@/lib/site-config";
 
 export function Footer({ hasDocuments = false }: { hasDocuments?: boolean }) {
@@ -89,7 +86,8 @@ export function Footer({ hasDocuments = false }: { hasDocuments?: boolean }) {
                 <dd className="mt-1">
                   <a
                     href={SITE_CONFIG.phone.href}
-                    onClick={() => trackEvent("phone_click", { location: "footer" })}
+                    data-analytics-event="phone_click"
+                    data-analytics-location="footer"
                     className="text-ivory underline decoration-brass underline-offset-4 hover:text-ivory-deep"
                   >
                     {SITE_CONFIG.phone.display}
@@ -101,7 +99,8 @@ export function Footer({ hasDocuments = false }: { hasDocuments?: boolean }) {
                 <dd className="mt-1">
                   <a
                     href={SITE_CONFIG.email.href}
-                    onClick={() => trackEvent("email_click", { location: "footer" })}
+                    data-analytics-event="email_click"
+                    data-analytics-location="footer"
                     className="text-ivory underline decoration-brass underline-offset-4 hover:text-ivory-deep"
                   >
                     {SITE_CONFIG.email.address}
@@ -124,7 +123,8 @@ export function Footer({ hasDocuments = false }: { hasDocuments?: boolean }) {
                       href={getWhatsAppHref()}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={() => trackEvent("whatsapp_click", { location: "footer" })}
+                      data-analytics-event="whatsapp_click"
+                      data-analytics-location="footer"
                       className="text-ivory underline decoration-brass underline-offset-4 hover:text-ivory-deep"
                     >
                       Start a WhatsApp enquiry

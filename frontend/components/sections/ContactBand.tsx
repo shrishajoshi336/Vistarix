@@ -1,10 +1,7 @@
-"use client";
-
 import { Mail, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { RedPenMark } from "@/components/ui/RedPenMark";
 import { HOME_COPY } from "@/content/about";
-import { trackEvent } from "@/lib/analytics";
 import { getWhatsAppHref, isWhatsAppEnabled, SITE_CONFIG } from "@/lib/site-config";
 
 interface ContactBandProps {
@@ -53,7 +50,8 @@ export function ContactBand({
               href={SITE_CONFIG.phone.href}
               variant="secondary"
               surface="ink"
-              onClick={() => trackEvent("phone_click", { location: "contact_band" })}
+              data-analytics-event="phone_click"
+              data-analytics-location="contact_band"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
               <span>Call {SITE_CONFIG.phone.display}</span>
@@ -64,7 +62,8 @@ export function ContactBand({
                 external
                 variant="secondary"
                 surface="ink"
-                onClick={() => trackEvent("whatsapp_click", { location: "contact_band" })}
+                data-analytics-event="whatsapp_click"
+                data-analytics-location="contact_band"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>WhatsApp</span>
@@ -74,7 +73,8 @@ export function ContactBand({
               href={SITE_CONFIG.email.href}
               variant="secondary"
               surface="ink"
-              onClick={() => trackEvent("email_click", { location: "contact_band" })}
+              data-analytics-event="email_click"
+              data-analytics-location="contact_band"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
               <span>Email</span>

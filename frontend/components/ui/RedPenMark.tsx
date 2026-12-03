@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 
 type RedPenVariant = "dash" | "tick" | "underline" | "circle";
 
@@ -19,8 +19,6 @@ export function RedPenMark({
   className = "",
   immediate = false,
 }: RedPenMarkProps) {
-  const prefersReduced = useReducedMotion();
-
   const pathByVariant: Record<RedPenVariant, { viewBox: string; d: string; width: string }> = {
     dash: {
       viewBox: "0 0 36 8",
@@ -46,6 +44,25 @@ export function RedPenMark({
 
   const spec = pathByVariant[variant];
 
+  if (immediate) {
+    return (
+      <svg
+        aria-hidden="true"
+        viewBox={spec.viewBox}
+        fill="none"
+        className={`inline-block shrink-0 text-red-pen ${spec.width} ${className}`}
+      >
+        <path
+          d={spec.d}
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+
   return (
     <svg
       aria-hidden="true"
@@ -53,16 +70,15 @@ export function RedPenMark({
       fill="none"
       className={`inline-block shrink-0 text-red-pen ${spec.width} ${className}`}
     >
-      <motion.path
+      <m.path
         d={spec.d}
         stroke="currentColor"
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
-        initial={prefersReduced ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0.4 }}
-        {...(immediate
-          ? { animate: { pathLength: 1, opacity: 1 } }
-          : { whileInView: { pathLength: 1, opacity: 1 }, viewport: { once: true, amount: 0.8 } })}
+        initial={{ pathLength: 0, opacity: 0.4 }}
+        whileInView={{ pathLength: 1, opacity: 1 }}
+        viewport={{ once: true, amount: 0.8 }}
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       />
     </svg>

@@ -1,7 +1,8 @@
 "use client";
 
 import { ArrowUpRight, ChevronDown } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import Link from "next/link";
 import { useState } from "react";
 import type { ServiceItem } from "@/content/services";
@@ -17,7 +18,6 @@ interface LedgerIndexProps {
  */
 export function LedgerIndex({ services, defaultExpandedSlug }: LedgerIndexProps) {
   const [expandedSlug, setExpandedSlug] = useState<string | null>(defaultExpandedSlug ?? null);
-  const prefersReduced = useReducedMotion();
 
   const toggleRow = (slug: string) => {
     setExpandedSlug((prev) => (prev === slug ? null : slug));
@@ -82,11 +82,11 @@ export function LedgerIndex({ services, defaultExpandedSlug }: LedgerIndexProps)
 
             <AnimatePresence initial={false}>
               {isOpen ? (
-                <motion.div
+                <m.div
                   id={panelId}
-                  initial={prefersReduced ? { opacity: 1 } : { opacity: 0, height: 0 }}
-                  animate={prefersReduced ? { opacity: 1 } : { opacity: 1, height: "auto" }}
-                  exit={prefersReduced ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
@@ -132,7 +132,7 @@ export function LedgerIndex({ services, defaultExpandedSlug }: LedgerIndexProps)
                       </div>
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               ) : null}
             </AnimatePresence>
           </article>

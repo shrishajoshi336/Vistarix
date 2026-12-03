@@ -9,7 +9,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getPublicDocuments } from "@/lib/api-server";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Resources & PDF Checklists",

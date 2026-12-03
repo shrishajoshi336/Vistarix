@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import type { ReactNode } from "react";
 
 interface RevealProps {
@@ -14,14 +14,12 @@ interface RevealProps {
  * Calm section/block fade-up (12px once). Never masks critical LCP elements at opacity 0.
  */
 export function Reveal({ children, className = "", delay = 0, immediate = false }: RevealProps) {
-  const prefersReduced = useReducedMotion();
-
-  if (prefersReduced || immediate) {
+  if (immediate) {
     return <div className={className}>{children}</div>;
   }
 
   return (
-    <motion.div
+    <m.div
       className={className}
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -29,7 +27,7 @@ export function Reveal({ children, className = "", delay = 0, immediate = false 
       transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -41,8 +39,8 @@ interface HeadlineRevealProps {
 }
 
 /**
- * Mask slide-up headline reveal (~600ms). For hero H1 (immediate=true), keeps opacity 1
- * on initial SSR paint so LCP text is immediately visible without JS hydration delay.
+ * Mask slide-up headline reveal (~600ms). Hero headlines (immediate=true) render directly
+ * in SSR HTML with zero JS blocking so LCP paints immediately.
  */
 export function HeadlineReveal({
   children,
@@ -50,27 +48,21 @@ export function HeadlineReveal({
   className = "",
   immediate = false,
 }: HeadlineRevealProps) {
-  const prefersReduced = useReducedMotion();
-
-  if (prefersReduced) {
+  if (immediate) {
     return <Tag className={className}>{children}</Tag>;
   }
 
   return (
     <Tag className={`overflow-hidden ${className}`}>
-      <motion.span
+      <m.span
         className="block"
-        initial={immediate ? { y: 10 } : { y: "18%", opacity: 0 }}
-        {...(immediate
-          ? { animate: { y: 0 } }
-          : {
-              whileInView: { y: 0, opacity: 1 },
-              viewport: { once: true, amount: 0.25 },
-            })}
+        initial={{ y: "18%", opacity: 0 }}
+        whileInView={{ y: 0, opacity: 1 }}
+        viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       >
         {children}
-      </motion.span>
+      </m.span>
     </Tag>
   );
 }
@@ -82,15 +74,10 @@ export function HairlineRule({
   className?: string;
   tone?: "rule" | "brass";
 }) {
-  const prefersReduced = useReducedMotion();
   const bg = tone === "brass" ? "bg-brass" : "bg-rule";
 
-  if (prefersReduced) {
-    return <div aria-hidden="true" className={`h-px w-full ${bg} ${className}`} />;
-  }
-
   return (
-    <motion.div
+    <m.div
       aria-hidden="true"
       className={`h-px w-full origin-left ${bg} ${className}`}
       initial={{ scaleX: 0 }}

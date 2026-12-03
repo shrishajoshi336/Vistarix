@@ -9,7 +9,7 @@ import { Prose } from "@/components/ui/Prose";
 import { getPublishedPostBySlug, getPublishedPosts } from "@/lib/api-server";
 import { buildBlogPostingJsonLd, buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -43,12 +43,14 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
-  const post = await getPublishedPostBySlug(slug);
+  const [post, allPosts] = await Promise.all([
+    getPublishedPostBySlug(slug),
+    getPublishedPosts({ page: 1, limit: 6 }),
+  ]);
   if (!post) {
     notFound();
   }
 
-  const allPosts = await getPublishedPosts({ page: 1, limit: 6 });
   const related = allPosts.items.filter((item) => item.slug !== post.slug).slice(0, 2);
 
   return (

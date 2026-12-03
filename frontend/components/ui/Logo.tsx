@@ -24,50 +24,50 @@ export function Logo({
   className = "",
   decorative = false,
 }: LogoProps) {
-  const inner =
-    tone === "dark-surface" || variant === "wordmark" ? (
-      <span className={`inline-flex flex-col leading-none ${className}`}>
-        <span
-          className={`font-display font-semibold tracking-[0.06em] ${
-            tone === "dark-surface" ? "text-ivory" : "text-ink"
-          } ${compact ? "text-xl sm:text-2xl" : "text-2xl sm:text-[1.75rem]"}`}
-        >
-          {SITE_CONFIG.wordmark}
-        </span>
-        <span
-          className={`font-label mt-1.5 flex items-center gap-2 text-[0.65rem] uppercase ${
-            tone === "dark-surface" ? "text-ivory-deep" : "text-ink-soft"
-          }`}
-        >
-          <span className="inline-block h-px w-4 bg-brass" aria-hidden="true" />
-          <span>Consulting Services</span>
-          <span className="inline-block h-px w-4 bg-brass" aria-hidden="true" />
-        </span>
+  const isWordmark = tone === "dark-surface" || variant === "wordmark";
+
+  const inner = isWordmark ? (
+    <span className={`inline-flex flex-col leading-none ${className}`}>
+      <span
+        className={`font-display font-semibold tracking-[0.06em] ${
+          tone === "dark-surface" ? "text-ivory" : "text-ink"
+        } ${compact ? "text-xl sm:text-2xl" : "text-2xl sm:text-[1.75rem]"}`}
+      >
+        {SITE_CONFIG.wordmark}
       </span>
-    ) : variant === "mark" ? (
-      <Image
-        src={SITE_CONFIG.brandAssets.markSrc}
-        alt={decorative ? "" : SITE_CONFIG.brandAssets.markAlt}
-        width={443}
-        height={272}
-        aria-hidden={decorative || undefined}
-        className={`h-auto w-full object-contain select-none ${className}`}
-      />
-    ) : (
-      <span className={`inline-flex items-center gap-3 ${className}`}>
-        <Image
-          src={SITE_CONFIG.brandAssets.lockupSrc}
-          alt={SITE_CONFIG.brandAssets.lockupAlt}
-          width={1569}
-          height={272}
-          priority
-          className={`w-auto object-contain transition-[height] duration-200 ${
-            compact ? "h-7 sm:h-8" : "h-8 sm:h-9"
-          }`}
-        />
-        <span className="sr-only">{SITE_CONFIG.name}</span>
+      <span
+        className={`font-label mt-1.5 flex items-center gap-2 text-[0.65rem] uppercase ${
+          tone === "dark-surface" ? "text-ivory-deep" : "text-ink-soft"
+        }`}
+      >
+        <span className="inline-block h-px w-4 bg-brass" aria-hidden="true" />
+        <span>Consulting Services</span>
+        <span className="inline-block h-px w-4 bg-brass" aria-hidden="true" />
       </span>
-    );
+    </span>
+  ) : variant === "mark" ? (
+    <Image
+      src={SITE_CONFIG.brandAssets.markSrc}
+      alt={decorative ? "" : SITE_CONFIG.brandAssets.markAlt}
+      width={443}
+      height={272}
+      sizes="(max-width: 1024px) 100vw, 560px"
+      aria-hidden={decorative || undefined}
+      className={`h-auto w-full object-contain select-none ${className}`}
+    />
+  ) : (
+    <Image
+      src={SITE_CONFIG.brandAssets.lockupSrc}
+      alt={SITE_CONFIG.brandAssets.lockupAlt}
+      width={1569}
+      height={272}
+      sizes="(max-width: 640px) 185px, 230px"
+      priority
+      className={`w-auto object-contain transition-[height] duration-200 ${
+        compact ? "h-7 sm:h-8" : "h-8 sm:h-9"
+      } ${className}`}
+    />
+  );
 
   if (!href || decorative) {
     return inner;
@@ -76,7 +76,7 @@ export function Logo({
   return (
     <Link
       href={href}
-      aria-label={`${SITE_CONFIG.name} — Home`}
+      aria-label={isWordmark ? `${SITE_CONFIG.name} — Home` : undefined}
       className="inline-flex items-center rounded-[2px] focus-visible:outline-2"
     >
       {inner}

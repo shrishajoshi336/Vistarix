@@ -20,6 +20,7 @@ const cspDirectives = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  htmlLimitedBots: /.*/,
   turbopack: {
     root: path.resolve(import.meta.dirname),
   },

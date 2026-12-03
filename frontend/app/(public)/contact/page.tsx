@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Suspense } from "react";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { ContactFormWithQuery } from "@/components/forms/ContactFormWithQuery";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { DoubleUnderline } from "@/components/ui/DoubleUnderline";
@@ -14,7 +16,6 @@ import {
   isWhatsAppEnabled,
   SITE_CONFIG,
 } from "@/lib/site-config";
-import { resolveInitialService } from "@/lib/validation";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact Us in Hanumanthanagar, Bengaluru",
@@ -24,13 +25,7 @@ export const metadata: Metadata = buildPageMetadata({
   eyebrow: "CONTACT VCS",
 });
 
-interface ContactPageProps {
-  searchParams: Promise<{ service?: string }>;
-}
-
-export default async function ContactPage({ searchParams }: ContactPageProps) {
-  const resolvedSearchParams = await searchParams;
-  const initialService = resolveInitialService(resolvedSearchParams.service);
+export default function ContactPage() {
   const whatsappEnabled = isWhatsAppEnabled();
 
   return (
@@ -152,7 +147,9 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
           {/* Right column: Enquiry form */}
           <div className="lg:col-span-7">
-            <ContactForm initialService={initialService} />
+            <Suspense fallback={<ContactForm />}>
+              <ContactFormWithQuery />
+            </Suspense>
           </div>
         </div>
       </section>

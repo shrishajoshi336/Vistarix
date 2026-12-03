@@ -1,6 +1,9 @@
 import { z } from "zod";
 import { SERVICES } from "@/content/services";
 
+// Avoid Runtime Function()/eval CSP probe in Zod v4 under strict Content-Security-Policy
+z.config({ jitless: true });
+
 export const VALID_SERVICE_SLUGS: readonly string[] = [...SERVICES.map((s) => s.slug), "not-sure"];
 
 export const SERVICE_SELECT_OPTIONS: ReadonlyArray<{ value: string; label: string }> = [
