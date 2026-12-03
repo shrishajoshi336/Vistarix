@@ -1,10 +1,62 @@
 import type { Metadata, Viewport } from "next";
+import { Fraunces, IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
+import Script from "next/script";
 import type { ReactNode } from "react";
+import { MotionProvider } from "@/components/ui/MotionProvider";
+import { getSiteUrl, SITE_CONFIG } from "@/lib/site-config";
 import "./globals.css";
 
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-fraunces",
+});
+
+const instrumentSans = Instrument_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-instrument-sans",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-ibm-plex-mono",
+});
+
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
-  title: "Vistarix Consulting Services",
-  description: "Business and financial consulting services in Bengaluru.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: `${SITE_CONFIG.name} | Bengaluru Financial Consulting`,
+    template: `%s | ${SITE_CONFIG.name}`,
+  },
+  description:
+    "Business and financial consulting in Bengaluru: accounting, bookkeeping, GST, TDS, MIS reporting, payroll, ITR, Professional Tax and registration assistance.",
+  applicationName: SITE_CONFIG.name,
+  icons: {
+    icon: [{ url: "/brand/favicon.ico" }],
+    apple: [{ url: "/brand/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
+  openGraph: {
+    type: "website",
+    locale: SITE_CONFIG.locale,
+    siteName: SITE_CONFIG.name,
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export const viewport: Viewport = {
@@ -13,9 +65,26 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  const plausibleDomain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
+  const plausibleScriptUrl =
+    process.env.NEXT_PUBLIC_PLAUSIBLE_SCRIPT_URL || "https://plausible.io/js/script.js";
+
   return (
-    <html lang="en-IN">
-      <body>{children}</body>
+    <html
+      lang={SITE_CONFIG.language}
+      className={`${fraunces.variable} ${instrumentSans.variable} ${ibmPlexMono.variable}`}
+    >
+      <body>
+        <MotionProvider>{children}</MotionProvider>
+        {plausibleDomain ? (
+          <Script
+            defer
+            data-domain={plausibleDomain}
+            src={plausibleScriptUrl}
+            strategy="afterInteractive"
+          />
+        ) : null}
+      </body>
     </html>
   );
 }

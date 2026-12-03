@@ -1,5 +1,20 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-ivory: var(--ivory);
+  --color-ivory-raised: var(--ivory-raised);
+  --color-ivory-deep: var(--ivory-deep);
+  --color-rule: var(--rule);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-brass: var(--brass);
+  --color-red-pen: var(--red-pen);
+
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-instrument-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
 :root {
   color-scheme: light;
   --ivory: #faf6ea;
@@ -12,8 +27,77 @@
   --red-pen: #b5412c;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   background-color: var(--ivory);
   color: var(--ink);
+  font-family:
+    var(--font-instrument-sans),
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
+  line-height: 1.65;
   font-variant-numeric: lining-nums tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  font-variation-settings:
+    "SOFT" 30,
+    "WONK" 0;
+  letter-spacing: -0.02em;
+}
+
+.font-label {
+  font-family: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+  letter-spacing: 0.08em;
+}
+
+.measure {
+  max-width: 68ch;
+}
+
+/* Accessible focus treatment across light & dark surfaces */
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.bg-ink :focus-visible {
+  outline-color: var(--ivory);
+}
+
+/* Ledger hairline divider utility */
+.ledger-rule {
+  border-color: var(--rule);
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100%;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--ivory);
+  padding: 0.75rem 1.125rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 2px;
+}
+
+.skip-link:focus {
+  top: 1rem;
 }
