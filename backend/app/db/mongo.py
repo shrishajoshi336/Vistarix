@@ -8,7 +8,11 @@ from beanie import Document, init_beanie
 from motor.motor_asyncio import AsyncIOMotorClient
 
 from app.core.settings import Settings
+from app.models.admin import Admin
+from app.models.dev_media import DevMedia
+from app.models.document import DocumentResource
 from app.models.enquiry import Enquiry
+from app.models.post import Post
 
 logger = logging.getLogger(__name__)
 
@@ -37,7 +41,7 @@ def _ensure_mock_motor_compat() -> None:
 
 def get_document_models() -> list[type[Document]]:
     """Return all registered Beanie Document classes."""
-    return [Enquiry]
+    return [Enquiry, Post, DocumentResource, Admin, DevMedia]
 
 
 async def init_db(settings: Settings) -> Any:
@@ -48,7 +52,11 @@ async def init_db(settings: Settings) -> Any:
         client: Any = mongomock_motor.AsyncMongoMockClient()
         logger.info("Initialised in-memory mock MongoDB for testing")
     else:
-        client = AsyncIOMotorClient(settings.mongodb_uri, serverSelectionTimeoutMS=5000)
+        client = AsyncIOMotorClient(
+            settings.mongodb_uri,
+            serverSelectionTimeoutMS=5000,
+            tz_aware=True,
+        )
         logger.info("Connected Motor client to MongoDB database %s", settings.mongodb_db_name)
 
     database = client[settings.mongodb_db_name]
