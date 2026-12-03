@@ -1,6 +1,7 @@
 """On-demand Next.js cache revalidation trigger."""
 
 import logging
+import os
 
 import httpx
 
@@ -19,8 +20,8 @@ async def trigger_frontend_revalidation(
     frontend_base = settings.frontend_url.strip().rstrip("/")
     if not frontend_base or not settings.revalidate_secret:
         return
-    if settings.env == "test":
-        # Standalone backend pytest runs do not require a live Next.js server.
+    if os.getenv("PYTEST_CURRENT_TEST"):
+        # Unit pytest runs do not start a Next.js server; E2E exercises real revalidation.
         return
 
     url = f"{frontend_base}/api/revalidate"

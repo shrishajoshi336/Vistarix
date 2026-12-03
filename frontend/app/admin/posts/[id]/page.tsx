@@ -1,6 +1,6 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { PostEditor } from "@/components/admin/PostEditor";
@@ -9,7 +9,16 @@ import type { PublicPostDetail } from "@/lib/api-server";
 
 export default function AdminEditPostPage() {
   const params = useParams<{ id: string }>();
+  const searchParams = useSearchParams();
   const postId = params.id;
+  const savedParam = searchParams.get("saved");
+  const initialNotice =
+    savedParam === "publish"
+      ? "Post published and public cache refreshed."
+      : savedParam === "draft"
+        ? "Draft saved."
+        : undefined;
+
   const [post, setPost] = useState<PublicPostDetail | null>(null);
   const [error, setError] = useState("");
 
@@ -33,7 +42,7 @@ export default function AdminEditPostPage() {
           {error}
         </div>
       ) : post ? (
-        <PostEditor existingPost={post} />
+        <PostEditor existingPost={post} initialNotice={initialNotice} />
       ) : (
         <p className="text-sm text-ink-soft">Loading post…</p>
       )}

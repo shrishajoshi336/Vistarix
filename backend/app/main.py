@@ -13,9 +13,10 @@ from slowapi.middleware import SlowAPIMiddleware
 from app.api.v1.router import api_v1_router
 from app.core.errors import build_error_payload, register_error_handlers
 from app.core.logging import configure_logging, request_id_ctx
-from app.core.security import limiter
+from app.core.security import hash_password, limiter
 from app.core.settings import Settings, get_settings
 from app.db.mongo import close_db, init_db
+from app.models.admin import Admin
 
 MAX_REQUEST_BODY_BYTES = 12 * 1024 * 1024  # 12 MB ceiling (allows 10 MB PDF uploads)
 logger = logging.getLogger(__name__)
@@ -29,6 +30,14 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
         await init_db(settings)
+        if settings.env == "test" and settings.e2e_admin_email and settings.e2e_admin_password:
+            email = settings.e2e_admin_email.strip().lower()
+            existing = await Admin.find_one(Admin.email == email)
+            if existing is None:
+                await Admin(
+                    email=email,
+                    password_hash=hash_password(settings.e2e_admin_password),
+                ).insert()
         try:
             yield
         finally:

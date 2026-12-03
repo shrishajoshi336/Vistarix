@@ -14,6 +14,7 @@ import type { PublicPostDetail } from "@/lib/api-server";
 
 interface PostEditorProps {
   existingPost?: PublicPostDetail;
+  initialNotice?: string;
 }
 
 function toSlugPreview(title: string): string {
@@ -34,7 +35,7 @@ const CATEGORY_SUGGESTIONS = [
   "Registrations",
 ];
 
-export function PostEditor({ existingPost }: PostEditorProps) {
+export function PostEditor({ existingPost, initialNotice }: PostEditorProps) {
   const router = useRouter();
   const coverInputRef = useRef<HTMLInputElement>(null);
   const inlineImgInputRef = useRef<HTMLInputElement>(null);
@@ -51,7 +52,9 @@ export function PostEditor({ existingPost }: PostEditorProps) {
   const [previewOpen, setPreviewOpen] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [notice, setNotice] = useState<{ type: "ok" | "error"; text: string } | null>(null);
+  const [notice, setNotice] = useState<{ type: "ok" | "error"; text: string } | null>(
+    initialNotice ? { type: "ok", text: initialNotice } : null
+  );
   const [inlineAltPrompt, setInlineAltPrompt] = useState("");
 
   const editor = useEditor({
@@ -174,7 +177,7 @@ export function PostEditor({ existingPost }: PostEditorProps) {
         setStatus(saved.status);
         setSlug(saved.slug);
         setExcerpt(saved.excerpt);
-        router.replace(`/admin/posts/${saved.id}`);
+        router.replace(`/admin/posts/${saved.id}?saved=${nextAction}`);
       } else {
         saved = await adminApi.updatePost(postId, {
           title: title.trim(),

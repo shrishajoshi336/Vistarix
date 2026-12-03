@@ -52,10 +52,16 @@ class Settings(BaseSettings):
     rate_limit_enquiry: str = "5/10minutes"
     rate_limit_login: str = "5/15minutes"
 
+    # Strictly for automated ENV=test E2E harness; forbidden in production
+    e2e_admin_email: str = ""
+    e2e_admin_password: str = ""
+
     @model_validator(mode="after")
     def validate_production_secrets(self) -> "Settings":
         """Fail fast if development placeholder secrets are left active in production."""
         if self.env == "production":
+            if self.e2e_admin_email or self.e2e_admin_password:
+                raise ValueError("e2e_admin_* settings are forbidden in production.")
             for field_name, val in (
                 ("jwt_secret", self.jwt_secret),
                 ("ip_hash_salt", self.ip_hash_salt),
