@@ -37,7 +37,10 @@ export interface PaginatedResponse<T> {
 }
 
 function getBackendUrl(): string {
-  return (process.env.BACKEND_URL || "http://127.0.0.1:8000").replace(/\/+$/, "");
+  return (process.env.BACKEND_URL || "http://127.0.0.1:8000")
+    .trim()
+    .replace(/\/+$/, "")
+    .replace(/\/api\/v1$/, "");
 }
 
 async function fetchBackendJson<T>(

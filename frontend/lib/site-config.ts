@@ -68,7 +68,7 @@ export const SITE_CONFIG = {
 export function getSiteUrl(): string {
   const configured =
     process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-  return configured.replace(/\/+$/, "");
+  return configured.trim().replace(/\/+$/, "");
 }
 
 export function isWhatsAppEnabled(): boolean {
