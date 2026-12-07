@@ -12,7 +12,6 @@ from app.core.settings import Settings
 from app.models.admin import Admin
 from app.models.dev_media import DevMedia
 from app.models.document import DocumentResource
-from app.models.enquiry import Enquiry
 from app.models.post import Post
 
 logger = logging.getLogger(__name__)
@@ -42,7 +41,7 @@ def _ensure_mock_motor_compat() -> None:
 
 def get_document_models() -> list[type[Document]]:
     """Return all registered Beanie Document classes."""
-    return [Enquiry, Post, DocumentResource, Admin, DevMedia]
+    return [Post, DocumentResource, Admin, DevMedia]
 
 
 async def init_db(settings: Settings) -> Any:

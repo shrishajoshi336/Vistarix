@@ -33,8 +33,7 @@ export const SITE_CONFIG = {
   },
   whatsapp: {
     number: "918123512929",
-    defaultMessage:
-      "Hello Vistarix Consulting Services, I would like to request a consultation regarding your services.",
+    defaultMessage: "Hello Vistarix Consulting Services, I would like to discuss your services.",
   },
   officeHours: {
     hoursOnly: "9:30 AM – 7:30 PM",
@@ -78,6 +77,12 @@ export function isWhatsAppEnabled(): boolean {
 export function getWhatsAppHref(customMessage?: string): string {
   const message = customMessage ?? SITE_CONFIG.whatsapp.defaultMessage;
   return `https://wa.me/${SITE_CONFIG.whatsapp.number}?text=${encodeURIComponent(message)}`;
+}
+
+export function getServiceWhatsAppHref(serviceTitle: string): string {
+  return getWhatsAppHref(
+    `Hello Vistarix Consulting Services, I would like to discuss ${serviceTitle}.`
+  );
 }
 
 export function getDirectionsHref(): string {

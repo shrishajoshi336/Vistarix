@@ -111,9 +111,9 @@ export const WHY_CHOOSE_POINTS: readonly WhyChoosePoint[] = [
 export const HOW_WE_WORK_STEPS: readonly WorkStep[] = [
   {
     step: "Step 01",
-    title: "Tell us what you need",
+    title: "Call or message us directly",
     description:
-      "Share your requirements, business type, and questions through our consultation form, phone, or email.",
+      "Call +91 81235 12929, message us on WhatsApp, or write by email with your business type and requirements.",
   },
   {
     step: "Step 02",
@@ -132,7 +132,7 @@ export const HOW_WE_WORK_STEPS: readonly WorkStep[] = [
 export const CONTACT_COPY = {
   heading: "Let’s Build Your Business Together!",
   lead: "Looking for reliable accounting, taxation or business compliance support? We would be happy to understand your requirements and help you find the right solutions.",
-  enquiriesTitle: "Business Enquiries & Service Requests",
+  enquiriesTitle: "Direct Phone, WhatsApp & Email",
   enquiriesBody:
-    "Reach out to us to discuss your requirements and receive a customised service proposal. We look forward to working with you!",
+    "Reach out directly by calling +91 81235 12929, messaging on WhatsApp, or emailing us to discuss your requirements and confirm a clear written scope.",
 } as const;

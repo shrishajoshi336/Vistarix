@@ -10,20 +10,6 @@ export interface AdminProfile {
   email: string;
 }
 
-export interface AdminEnquiryItem {
-  id: string;
-  name: string;
-  company: string | null;
-  phone: string;
-  email: string;
-  service: string;
-  message: string;
-  consent_at: string;
-  status: "new" | "handled";
-  email_sent: boolean;
-  created_at: string;
-}
-
 export interface PostInputPayload {
   title: string;
   slug?: string;
@@ -197,18 +183,5 @@ export const adminApi = {
   deleteDocument: (id: string) =>
     adminFetch<{ message: string }>(`/api/v1/admin/documents/${id}`, {
       method: "DELETE",
-    }),
-
-  listEnquiries: (page = 1, status?: string) => {
-    const params = new URLSearchParams({ page: String(page), limit: "25" });
-    if (status) params.set("status", status);
-    return adminFetch<PaginatedResponse<AdminEnquiryItem>>(
-      `/api/v1/admin/enquiries?${params.toString()}`
-    );
-  },
-  updateEnquiryStatus: (id: string, status: "new" | "handled") =>
-    adminFetch<AdminEnquiryItem>(`/api/v1/admin/enquiries/${id}`, {
-      method: "PATCH",
-      body: JSON.stringify({ status }),
     }),
 };

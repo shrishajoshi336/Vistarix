@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContactBand } from "@/components/sections/ContactBand";
@@ -17,7 +18,7 @@ import {
   buildPageMetadata,
   buildServiceJsonLd,
 } from "@/lib/seo";
-import { SITE_CONFIG } from "@/lib/site-config";
+import { getServiceWhatsAppHref, isWhatsAppEnabled, SITE_CONFIG } from "@/lib/site-config";
 
 interface ServicePageProps {
   params: Promise<{ slug: string }>;
@@ -95,11 +96,29 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 ))}
               </div>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button href={`/contact?service=${service.slug}`} variant="primary">
-                  Request this service
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Button
+                  href={SITE_CONFIG.phone.href}
+                  variant="primary"
+                  data-analytics-event="phone_click"
+                  data-analytics-location={`service_${service.slug}`}
+                >
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  <span>Call {SITE_CONFIG.phone.display}</span>
                 </Button>
-                <Button href="/services" variant="secondary">
+                {isWhatsAppEnabled() ? (
+                  <Button
+                    href={getServiceWhatsAppHref(service.title)}
+                    external
+                    variant="secondary"
+                    data-analytics-event="whatsapp_click"
+                    data-analytics-location={`service_${service.slug}`}
+                  >
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <span>WhatsApp about this service</span>
+                  </Button>
+                ) : null}
+                <Button href="/services" variant="link">
                   All eight services
                 </Button>
               </div>
@@ -254,9 +273,9 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       </article>
 
       <ContactBand
-        preselectedServiceSlug={service.slug}
+        serviceTitle={service.title}
         heading={`Need assistance with ${service.title}?`}
-        subcopy="Request a consultation and we will confirm typical documents and written scope."
+        subcopy={`Call ${SITE_CONFIG.phone.display} or message us on WhatsApp to confirm typical documents and written scope.`}
       />
     </>
   );

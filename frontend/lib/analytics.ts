@@ -4,8 +4,7 @@ declare global {
   }
 }
 
-export type AnalyticsEventName =
-  "enquiry_submitted" | "phone_click" | "whatsapp_click" | "email_click";
+export type AnalyticsEventName = "phone_click" | "whatsapp_click" | "email_click";
 
 export function trackEvent(eventName: AnalyticsEventName, props?: Record<string, string>): void {
   if (typeof window === "undefined") return;

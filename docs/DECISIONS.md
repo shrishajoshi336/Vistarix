@@ -34,7 +34,7 @@ This document records our full reading of the supplied brand assets (`company im
 
 - **Conflict:** The Design Brief (Page 1, Section 11) proposes building on Google Sites.
 - **Decision (Deviation):** Replaced intentionally with a custom monorepo (`frontend/` Next.js App Router on Vercel, `backend/` FastAPI on Render, MongoDB Atlas database).
-- **Rationale:** Custom code delivers the bespoke "ledger and red pen" typography/aesthetic, full SEO/JSON-LD control, dynamic Open Graph images, a durable enquiry database (saving leads before email dispatch), Turnstile + honeypot + server-side rate limiting, a first-party admin CMS for blog posts and downloadable PDF resources, and WCAG 2.2 AA / Lighthouse 90–95+ targets.
+- **Rationale:** Custom code delivers the bespoke "ledger and red pen" typography/aesthetic, full SEO/JSON-LD control, dynamic Open Graph images, a first-party admin CMS for blog posts and downloadable PDF resources, and WCAG 2.2 AA / Lighthouse 90–95+ targets.
 
 ### 2.2 Colour System & Header Treatment _[Owner to approve]_
 
@@ -101,6 +101,6 @@ This document records our full reading of the supplied brand assets (`company im
 3. **Operating Days _[Owner to confirm]_:** Brochure states `9:30 AM – 7:30 PM` without days. Days are omitted from all pages and `OpeningHoursSpecification` is omitted from JSON-LD until confirmed.
 4. **Domain Name (`SITE_URL`) _[Owner to confirm]_:** Not yet supplied. All canonical URLs, sitemap, RSS, Open Graph URLs, and CORS rules read `SITE_URL` from environment variables.
 5. **Photography, Testimonials, Team & Social Profiles _[Owner to confirm]_:** None supplied; completely omitted. Layouts stand complete with typographic/ledger framing and documented image slots in `docs/IMAGE_SHOTLIST.md`.
-6. **Transactional Email Provider _[Owner to configure]_:** Uses Resend or Brevo HTTP API behind an abstract email interface (no Outlook SMTP), with `ENQUIRY_TO_EMAIL` defaulting to `vistarixcs@outlook.com`. Enquiries always persist to MongoDB first.
-7. **Legal & Compliance Pages _[Owner to review]_:** `/privacy-policy` (drafted with India's Digital Personal Data Protection Act, 2023 in mind), `/disclaimer`, and all evergreen compliance/FAQ copy are catalogued in `docs/CONTENT_REVIEW.md` for owner review before launch.
+6. **Direct Phone & WhatsApp Contact Mode _[Owner Requested]_:** Per owner direction, the online consultation request form, Turnstile CAPTCHA, Resend/Brevo email pipeline, and `/admin/enquiries` ledger were removed cleanly so every CTA across Header, Hero, Services, `/contact`, Footer, and Mobile Action Bar connects visitors directly via phone (`+91 81235 12929`) and WhatsApp (`https://wa.me/918123512929`).
+7. **Legal & Compliance Pages _[Owner to review]_:** `/privacy-policy` (updated to reflect direct phone/WhatsApp/email contact with no web forms under DPDP Act 2023), `/disclaimer`, and all evergreen compliance/FAQ copy are catalogued in `docs/CONTENT_REVIEW.md` for owner review before launch.
 8. **Admin Provisioning:** Single admin user provisioned via `python -m app.scripts.create_admin` (never via public UI).

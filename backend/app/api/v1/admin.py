@@ -1,15 +1,13 @@
-"""Protected admin routes for posts, uploads, PDF documents, and enquiries."""
+"""Protected admin routes for blog posts, uploads, and PDF documents."""
 
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, File, Form, Query, UploadFile, status
 
 from app.core.settings import Settings, get_settings
-from app.models.admin import Admin
 from app.schemas.auth import MessageResponse
 from app.schemas.common import PaginatedResponse
 from app.schemas.document import DocumentItem, ImageUploadResponse
-from app.schemas.enquiry import EnquiryAdminItem, EnquiryStatusUpdate
 from app.schemas.post import PostCreate, PostDetail, PostSummary, PostUpdate
 from app.services.auth import get_current_admin, require_csrf
 from app.services.documents import (
@@ -18,7 +16,6 @@ from app.services.documents import (
     list_documents,
     replace_document,
 )
-from app.services.enquiries import list_enquiries, update_enquiry_status
 from app.services.posts import (
     create_post,
     delete_post,
@@ -212,27 +209,3 @@ async def admin_delete_document(
     """Delete a PDF document and clean up storage."""
     await delete_document(document_id, settings)
     return MessageResponse(message="Document deleted.")
-
-
-@router.get("/enquiries", response_model=PaginatedResponse[EnquiryAdminItem])
-async def admin_list_enquiries(
-    _admin: Annotated[Admin, Depends(get_current_admin)],
-    page: int = Query(default=1, ge=1, le=500),
-    limit: int = Query(default=25, ge=1, le=100),
-    status_filter: str | None = Query(default=None, alias="status"),
-) -> PaginatedResponse[EnquiryAdminItem]:
-    """List submitted enquiries newest first."""
-    return await list_enquiries(page=page, limit=limit, status_filter=status_filter)
-
-
-@router.patch(
-    "/enquiries/{enquiry_id}",
-    response_model=EnquiryAdminItem,
-    dependencies=[Depends(require_csrf)],
-)
-async def admin_update_enquiry_status(
-    enquiry_id: str,
-    payload: EnquiryStatusUpdate,
-) -> EnquiryAdminItem:
-    """Mark an enquiry as handled or reopen it."""
-    return await update_enquiry_status(enquiry_id, payload.status)

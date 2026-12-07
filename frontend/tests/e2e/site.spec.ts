@@ -40,30 +40,53 @@ test.describe("Vistarix End-to-End Verification", () => {
     await expect(page.getByRole("link", { name: /skip to main content/i })).toBeFocused();
   });
 
-  test("contact form preselects service from URL, submits to backend, and shows confirmation", async ({
+  test("phone and WhatsApp direct contact CTAs work across public and contact pages without any consultation form", async ({
     page,
   }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+
+    // Header & Hero expose phone number and WhatsApp directly; no consultation form CTA exists
+    await expect(page.getByRole("link", { name: /request a consultation/i })).toHaveCount(0);
+    await expect(
+      page.locator("header").getByRole("link", { name: /\+91 81235 12929/ })
+    ).toHaveAttribute("href", "tel:+918123512929");
+    await expect(page.locator("header").getByRole("link", { name: /whatsapp/i })).toHaveAttribute(
+      "href",
+      /https:\/\/wa\.me\/918123512929/
+    );
+
+    // Service detail shares prefilled WhatsApp & call buttons
     await page.goto("/services/gst-services");
     await expect(page.getByRole("heading", { level: 1, name: "GST Services" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /whatsapp about this service/i })).toHaveAttribute(
+      "href",
+      /https:\/\/wa\.me\/918123512929.*GST%20Services/
+    );
 
-    await page.getByRole("link", { name: /request this service/i }).click();
-    await expect(page).toHaveURL(/\/contact\?service=gst-services/);
+    // Contact page shows phone, WhatsApp, and office address directly without any web form
+    await page.goto("/contact");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.locator("main form")).toHaveCount(0);
+    await expect(
+      page.locator("main").getByRole("link", { name: /call \+91 81235 12929/i })
+    ).toHaveAttribute("href", "tel:+918123512929");
+    await expect(
+      page.locator("main").getByRole("link", { name: /message on whatsapp/i })
+    ).toHaveAttribute("href", /https:\/\/wa\.me\/918123512929/);
 
-    const select = page.getByLabel(/service required/i);
-    await expect(select).toHaveValue("gst-services");
-
-    await page.getByLabel(/^name/i).fill("Suresh Bhat");
-    await page.getByLabel(/^company name/i).fill("Bhat Trading Co");
-    await page.getByLabel(/^phone/i).fill("+91 81235 12929");
-    await page.getByLabel(/^email/i).fill("suresh@bhat.example");
-    await page
-      .getByRole("textbox", { name: /^message/i })
-      .fill("We need monthly GST return filing and Input Tax Credit reconciliation.");
-    await page.getByRole("checkbox").check();
-
-    await page.getByRole("button", { name: /send consultation request/i }).click();
-
-    await expect(page.getByText(/your enquiry has been recorded/i)).toBeVisible();
+    // Mobile action bar exposes Call number and WhatsApp directly with no Enquire tab
+    await page.setViewportSize({ width: 360, height: 800 });
+    const mobileBar = page.getByRole("region", { name: "Quick contact actions" });
+    await expect(mobileBar.getByRole("link", { name: /\+91 81235 12929/ })).toHaveAttribute(
+      "href",
+      "tel:+918123512929"
+    );
+    await expect(mobileBar.getByRole("link", { name: /whatsapp/i })).toHaveAttribute(
+      "href",
+      /https:\/\/wa\.me\/918123512929/
+    );
+    await expect(mobileBar.getByRole("link", { name: /enquire/i })).toHaveCount(0);
   });
 
   test("admin login, create/publish/unpublish post, sitemap/RSS sync, and PDF upload/delete", async ({

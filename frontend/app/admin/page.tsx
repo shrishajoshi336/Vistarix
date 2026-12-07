@@ -11,17 +11,15 @@ export default function AdminDashboardPage() {
     postsTotal: 0,
     publishedPosts: 0,
     documentsTotal: 0,
-    newEnquiries: 0,
   });
 
   useEffect(() => {
-    Promise.all([adminApi.listPosts(1), adminApi.listDocuments(), adminApi.listEnquiries(1, "new")])
-      .then(([posts, docs, enquiries]) => {
+    Promise.all([adminApi.listPosts(1), adminApi.listDocuments()])
+      .then(([posts, docs]) => {
         setCounts({
           postsTotal: posts.total,
           publishedPosts: posts.items.filter((p) => p.status === "published").length,
           documentsTotal: docs.total,
-          newEnquiries: enquiries.total,
         });
       })
       .catch(() => {
@@ -42,7 +40,7 @@ export default function AdminDashboardPage() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 divide-y divide-rule border border-rule bg-ivory-raised md:grid-cols-3 md:divide-x md:divide-y-0">
+        <div className="grid grid-cols-1 divide-y divide-rule border border-rule bg-ivory-raised md:grid-cols-2 md:divide-x md:divide-y-0">
           <div className="p-6">
             <p className="font-label text-xs uppercase text-ink-soft">Blog Posts</p>
             <p className="font-display mt-3 text-4xl font-medium text-ink">{counts.postsTotal}</p>
@@ -68,18 +66,6 @@ export default function AdminDashboardPage() {
               className="mt-4 inline-block border-b border-brass text-sm font-medium text-ink"
             >
               Manage PDFs
-            </Link>
-          </div>
-
-          <div className="p-6">
-            <p className="font-label text-xs uppercase text-ink-soft">New Enquiries</p>
-            <p className="font-display mt-3 text-4xl font-medium text-ink">{counts.newEnquiries}</p>
-            <p className="mt-1 text-sm text-ink-soft">Awaiting follow-up</p>
-            <Link
-              href="/admin/enquiries"
-              className="mt-4 inline-block border-b border-brass text-sm font-medium text-ink"
-            >
-              Review enquiries
             </Link>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MessageCircle, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { ContactBand } from "@/components/sections/ContactBand";
@@ -9,6 +10,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getPublishedPosts } from "@/lib/api-server";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { getWhatsAppHref, isWhatsAppEnabled, SITE_CONFIG } from "@/lib/site-config";
 
 export const dynamic = "force-dynamic";
 
@@ -136,8 +138,9 @@ export default async function BlogIndexPage({
                 : "New notes and compliance updates will appear here soon."}
             </h2>
             <p className="measure mt-3 text-base leading-relaxed text-ink-soft">
-              In the meantime, explore our eight evergreen consulting services or write to our
-              Bengaluru team with a specific accounting, GST, TDS, or payroll question.
+              In the meantime, explore our eight evergreen consulting services or contact our
+              Bengaluru team by phone or WhatsApp with your accounting, GST, TDS, or payroll
+              questions.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               {activeCategory ? (
@@ -148,9 +151,27 @@ export default async function BlogIndexPage({
               <Button href="/services" variant="primary">
                 Explore our services
               </Button>
-              <Button href="/contact" variant="secondary">
-                Request a consultation
+              <Button
+                href={SITE_CONFIG.phone.href}
+                variant="secondary"
+                data-analytics-event="phone_click"
+                data-analytics-location="blog_empty"
+              >
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                <span>Call {SITE_CONFIG.phone.display}</span>
               </Button>
+              {isWhatsAppEnabled() ? (
+                <Button
+                  href={getWhatsAppHref()}
+                  external
+                  variant="secondary"
+                  data-analytics-event="whatsapp_click"
+                  data-analytics-location="blog_empty"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <span>WhatsApp</span>
+                </Button>
+              ) : null}
             </div>
           </div>
         ) : (

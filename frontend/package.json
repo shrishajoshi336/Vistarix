@@ -15,7 +15,6 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@hookform/resolvers": "7.0.10",
     "@tiptap/extension-image": "3.35.1",
     "@tiptap/extension-link": "3.35.1",
     "@tiptap/pm": "3.35.1",
@@ -25,9 +24,7 @@
     "motion": "14.14.0",
     "next": "16.5.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "react-hook-form": "7.92.0",
-    "zod": "4.6.7"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",

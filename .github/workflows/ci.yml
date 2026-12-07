@@ -45,10 +45,7 @@ jobs:
           MONGODB_DB_NAME: vistarix_ci_test
           USE_MOCK_DB: "false"
           JWT_SECRET: ci-test-jwt-secret-minimum-32-bytes-long
-          IP_HASH_SALT: ci-test-ip-hash-salt
           REVALIDATE_SECRET: ci-test-revalidate-secret
-          TURNSTILE_MODE: bypass
-          EMAIL_PROVIDER: console
           STORAGE_PROVIDER: memory
         run: pytest -v
       - name: Dependency vulnerability audit
@@ -131,7 +128,7 @@ jobs:
       - name: Run Lighthouse CI on built app
         run: |
           cd backend
-          ENV=test USE_MOCK_DB=false MONGODB_URI=mongodb://localhost:27017 MONGODB_DB_NAME=vistarix_lhci REVALIDATE_SECRET=lhci-secret TURNSTILE_MODE=bypass EMAIL_PROVIDER=console STORAGE_PROVIDER=memory uvicorn app.main:app --host 127.0.0.1 --port 8000 &
+          ENV=test USE_MOCK_DB=false MONGODB_URI=mongodb://localhost:27017 MONGODB_DB_NAME=vistarix_lhci REVALIDATE_SECRET=lhci-secret STORAGE_PROVIDER=memory uvicorn app.main:app --host 127.0.0.1 --port 8000 &
           cd ../frontend
           SITE_URL=http://127.0.0.1:3000 NEXT_PUBLIC_SITE_URL=http://127.0.0.1:3000 BACKEND_URL=http://127.0.0.1:8000 REVALIDATE_SECRET=lhci-secret npm run start -- -H 127.0.0.1 -p 3000 &
           npx wait-on http://127.0.0.1:3000 http://127.0.0.1:8000/api/v1/health

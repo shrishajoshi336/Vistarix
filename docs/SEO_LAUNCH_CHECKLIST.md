@@ -54,7 +54,6 @@ Keep Name, Address, and Phone (**NAP**) **character-for-character identical** to
 1. Create a site in Plausible Analytics for your production domain.
 2. Set `NEXT_PUBLIC_PLAUSIBLE_DOMAIN=<your-domain>` in Vercel environment variables and redeploy.
 3. Tracked custom goals (already wired in `frontend/lib/analytics.ts`, zero cookies):
-   - `enquiry_submitted`
    - `phone_click`
    - `whatsapp_click`
    - `email_click`

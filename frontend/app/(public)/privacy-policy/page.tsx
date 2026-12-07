@@ -9,7 +9,7 @@ import { SITE_CONFIG } from "@/lib/site-config";
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
   description:
-    "How Vistarix Consulting Services collects, processes, stores, and deletes personal data submitted through consultation enquiries.",
+    "How Vistarix Consulting Services handles personal details shared directly by phone, WhatsApp, or email and operates without tracking cookies.",
   path: "/privacy-policy",
   eyebrow: "PRIVACY POLICY",
 });
@@ -36,66 +36,58 @@ export default function PrivacyPolicyPage() {
         />
 
         <div className="mb-10 max-w-[68ch] border border-rule border-l-4 border-l-brass bg-ivory-raised p-5 text-sm leading-relaxed text-ink">
-          <strong>Owner Review Note:</strong> This policy draft reflects the technical operation of
+          <strong>Owner Review Note:</strong> This policy draft reflects the current operation of
           this website and is marked for final business-owner and legal review prior to public
           launch.
         </div>
 
         <Prose>
-          <h2>1. What personal data we collect</h2>
+          <h2>1. Information handling on this website</h2>
           <p>
-            When you submit a consultation enquiry through our website, we collect only the details
-            you provide in the form:
+            Our public website provides informational service guides, blog articles, and reference
+            documents. It does not include web contact forms, public user accounts, or advertising
+            and cross-site tracking cookies.
           </p>
-          <ul>
-            <li>Full name</li>
-            <li>Company name (if provided)</li>
-            <li>Phone number and email address</li>
-            <li>The service category you select and the contents of your message</li>
-            <li>Timestamp recording your consent checkbox confirmation</li>
-          </ul>
           <p>
-            To prevent spam and automated abuse, our server also computes a one-way cryptographic
-            hash of the submitting network address (we never store raw IP addresses) and records the
-            browser user-agent string. Public pages on this website do not require sign-in and do
-            not set advertising or tracking cookies.
+            If you choose to reach out via the direct telephone link, WhatsApp link, or email
+            address listed on this website, your communication takes place directly through your
+            phone carrier, WhatsApp, or email client. Any contact details, business particulars, or
+            messages you share are received voluntarily to respond to your request.
           </p>
 
-          <h2>2. Why we collect this information</h2>
+          <h2>2. Why we use your information</h2>
           <p>
-            Your information is processed solely to respond to your enquiry, discuss your
-            accounting, taxation, or compliance requirements, prepare a written engagement scope,
-            and protect our enquiry form against automated spam. We do not sell, rent, or trade your
-            personal data.
+            Information shared with us by phone, WhatsApp, or email is processed solely to respond
+            to your enquiry, discuss your accounting, taxation, or compliance requirements, and
+            prepare a written engagement scope. We do not sell, rent, or trade your personal data.
           </p>
 
           <h2>3. Who can access your data</h2>
           <p>
-            Submitted enquiries are stored securely in our application database and forwarded to{" "}
-            {SITE_CONFIG.name} personnel authorised to respond to business enquiries. Essential
-            infrastructure providers (cloud hosting, database storage, transactional email delivery,
-            and bot verification) process data strictly as required to deliver the enquiry to our
-            office.
+            Information shared with {SITE_CONFIG.name} is accessible only to authorised personnel
+            handling client communications and service engagements. Standard communication platforms
+            you initiate contact through (such as email or WhatsApp) and our cloud hosting services
+            operate under their respective security controls.
           </p>
 
           <h2>4. How long we retain records</h2>
           <p>
-            We retain consultation enquiry records only for as long as necessary to follow up on
-            your request, maintain records of active or prospective written engagements, or comply
-            with applicable business record-keeping obligations. Enquiries that do not proceed are
-            reviewed periodically and removed.
+            We retain communication and client engagement records only for as long as necessary to
+            follow up on your enquiry, maintain records of active or prospective written
+            engagements, or comply with applicable business record-keeping obligations. Enquiries
+            that do not proceed are reviewed periodically and removed.
           </p>
 
           <h2>5. Your rights and how to request deletion</h2>
           <p>
             Under India’s Digital Personal Data Protection Act, 2023, you may request access to,
-            correction of, or erasure of the personal data you submitted through this website, or
-            withdraw your consent for future contact.
+            correction of, or erasure of personal data shared with us, or withdraw your consent for
+            future communication.
           </p>
           <p>
-            To exercise any of these rights or request deletion of your enquiry record, write to{" "}
-            <a href={SITE_CONFIG.email.href}>{SITE_CONFIG.email.address}</a> from the email address
-            used in your enquiry (or call {SITE_CONFIG.phone.display} for verification).
+            To exercise any of these rights or request deletion of your contact records, write to{" "}
+            <a href={SITE_CONFIG.email.href}>{SITE_CONFIG.email.address}</a> or call{" "}
+            <a href={SITE_CONFIG.phone.href}>{SITE_CONFIG.phone.display}</a> for verification.
           </p>
 
           <h2>6. Contact details for privacy requests</h2>

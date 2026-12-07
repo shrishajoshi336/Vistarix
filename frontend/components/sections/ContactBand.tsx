@@ -2,22 +2,25 @@ import { Mail, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { RedPenMark } from "@/components/ui/RedPenMark";
 import { HOME_COPY } from "@/content/about";
-import { getWhatsAppHref, isWhatsAppEnabled, SITE_CONFIG } from "@/lib/site-config";
+import {
+  getServiceWhatsAppHref,
+  getWhatsAppHref,
+  isWhatsAppEnabled,
+  SITE_CONFIG,
+} from "@/lib/site-config";
 
 interface ContactBandProps {
-  preselectedServiceSlug?: string;
+  serviceTitle?: string;
   heading?: string;
   subcopy?: string;
 }
 
 export function ContactBand({
-  preselectedServiceSlug,
+  serviceTitle,
   heading = HOME_COPY.closingLine,
-  subcopy = "Share your requirements and our Bengaluru team will respond with clear next steps and a written scope.",
+  subcopy = `Call us on ${SITE_CONFIG.phone.display} or message us on WhatsApp to discuss your requirements and confirm a clear written scope.`,
 }: ContactBandProps) {
-  const formHref = preselectedServiceSlug
-    ? `/contact?service=${encodeURIComponent(preselectedServiceSlug)}`
-    : "/contact";
+  const whatsappHref = serviceTitle ? getServiceWhatsAppHref(serviceTitle) : getWhatsAppHref();
 
   return (
     <section
@@ -43,12 +46,9 @@ export function ContactBand({
           </div>
 
           <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-            <Button href={formHref} variant="primary" surface="ink">
-              Request a consultation
-            </Button>
             <Button
               href={SITE_CONFIG.phone.href}
-              variant="secondary"
+              variant="primary"
               surface="ink"
               data-analytics-event="phone_click"
               data-analytics-location="contact_band"
@@ -58,7 +58,7 @@ export function ContactBand({
             </Button>
             {isWhatsAppEnabled() ? (
               <Button
-                href={getWhatsAppHref()}
+                href={whatsappHref}
                 external
                 variant="secondary"
                 surface="ink"

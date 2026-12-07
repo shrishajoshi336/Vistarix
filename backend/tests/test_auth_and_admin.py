@@ -1,4 +1,4 @@
-"""Authentication, CSRF, account lockout, and admin enquiry management tests."""
+"""Authentication, CSRF, and account lockout tests."""
 
 from httpx import AsyncClient
 
@@ -16,7 +16,7 @@ async def _seed_admin(
 
 async def test_admin_endpoints_reject_unauthenticated_requests(client: AsyncClient) -> None:
     """Admin routes return 401 UNAUTHORIZED when no cookie is present."""
-    for path in ("/api/v1/auth/me", "/api/v1/admin/posts", "/api/v1/admin/enquiries"):
+    for path in ("/api/v1/auth/me", "/api/v1/admin/posts", "/api/v1/admin/documents"):
         res = await client.get(path)
         assert res.status_code == 401
         assert res.json()["error"]["code"] == "UNAUTHORIZED"
@@ -69,41 +69,3 @@ async def test_cookie_session_refresh_and_csrf_flow(client: AsyncClient) -> None
 
     after_logout = await client.get("/api/v1/auth/me")
     assert after_logout.status_code == 401
-
-
-async def test_admin_enquiries_list_and_status_toggle(client: AsyncClient) -> None:
-    """Admin can read submitted enquiries newest first and toggle handled status."""
-    await _seed_admin()
-    await client.post(
-        "/api/v1/enquiries",
-        json={
-            "name": "Deepak Shetty",
-            "company": "Shetty Electronics",
-            "phone": "+91 81235 12929",
-            "email": "deepak@shetty.example",
-            "service": "accounting-bookkeeping",
-            "message": "Looking for monthly bookkeeping and BRS assistance.",
-            "consent": True,
-            "website": "",
-            "turnstile_token": "dev-bypass",
-        },
-    )
-
-    await client.post(
-        "/api/v1/auth/login",
-        json={"email": "admin@vistarix.example", "password": "StrongPass#2026"},
-    )
-    listing = await client.get("/api/v1/admin/enquiries")
-    assert listing.status_code == 200
-    data = listing.json()
-    assert data["total"] == 1
-    enq_id = data["items"][0]["id"]
-    assert data["items"][0]["status"] == "new"
-
-    updated = await client.patch(
-        f"/api/v1/admin/enquiries/{enq_id}",
-        json={"status": "handled"},
-        headers={"X-CSRF-Protect": "1"},
-    )
-    assert updated.status_code == 200
-    assert updated.json()["status"] == "handled"

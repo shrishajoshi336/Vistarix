@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Download } from "lucide-react";
+import { Download, MessageCircle, Phone } from "lucide-react";
 import { ContactBand } from "@/components/sections/ContactBand";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getPublicDocuments } from "@/lib/api-server";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { getWhatsAppHref, isWhatsAppEnabled, SITE_CONFIG } from "@/lib/site-config";
 
 export const revalidate = 300;
 
@@ -61,15 +62,33 @@ export default async function ResourcesPage() {
             </h2>
             <p className="measure mt-3 text-base leading-relaxed text-ink-soft">
               You can review typical document lists directly inside each of our eight service pages
-              or ask our team during a consultation.
+              or call and message our team directly.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Button href="/services" variant="primary">
                 Explore our services
               </Button>
-              <Button href="/contact" variant="secondary">
-                Contact us
+              <Button
+                href={SITE_CONFIG.phone.href}
+                variant="secondary"
+                data-analytics-event="phone_click"
+                data-analytics-location="resources_empty"
+              >
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                <span>Call {SITE_CONFIG.phone.display}</span>
               </Button>
+              {isWhatsAppEnabled() ? (
+                <Button
+                  href={getWhatsAppHref()}
+                  external
+                  variant="secondary"
+                  data-analytics-event="whatsapp_click"
+                  data-analytics-location="resources_empty"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <span>WhatsApp</span>
+                </Button>
+              ) : null}
             </div>
           </div>
         ) : (

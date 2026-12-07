@@ -1,6 +1,6 @@
 # Vistarix Admin Operating Manual
 
-This manual explains every screen and task inside the **Vistarix Consulting Services** administration console (`https://vistarix.in/admin/login` in production, or `http://localhost:3000/admin/login` locally).
+Use this guide to publish blog articles and manage downloadable PDF checklists inside the **Vistarix Consulting Services** administration console (`https://vistarix.in/admin/login` in production, or `http://localhost:3000/admin/login` locally).
 
 The admin area is intentionally hidden from public menus, sitemaps, and search engines (`noindex, nofollow`). Bookmark `/admin/login` directly in your browser.
 
@@ -23,35 +23,18 @@ The admin area is intentionally hidden from public menus, sitemaps, and search e
 
 ## 2. Dashboard Overview (`/admin`)
 
-After signing in, the top navigation bar provides four tabs plus quick links:
+After signing in, the top navigation bar provides three tabs plus quick links:
 
-- **Overview (`/admin`)**: Displays three live ledger summary cards:
+- **Overview (`/admin`)**: Displays two live ledger summary cards:
   - **Blog Posts**: total posts vs. currently published articles on `/blog`.
   - **PDF Resources**: count of downloadable PDFs on `/resources`.
-  - **New Enquiries**: count of unreviewed contact form submissions (`NEW` status).
 - **Write a new post**: shortcut button to open the article editor.
 - **Public site**: opens the public homepage (`/`) in standard browsing view.
 - **Sign out**: clears your session cookies cleanly.
 
 ---
 
-## 3. Managing Consultation Enquiries (`/admin/enquiries`)
-
-Every time a visitor submits the form on `/contact`, their enquiry is saved to MongoDB **first**, and email alerts are dispatched immediately afterwards.
-
-1. Click **Enquiries** in the top bar to open the **Lead Ledger** (sorted newest first).
-2. Each row shows:
-   - **Date**: formatted `en-IN` submission date.
-   - **Contact**: visitor's full name, optional company name, phone number, and email address.
-   - **Service & Email badge**: the selected service (`01`–`08` or `Not sure yet`) and either `EMAIL SENT` or `EMAIL NOT SENT`.
-     > **Important:** Even if an external email provider has a temporary outage (`EMAIL NOT SENT`), the client's enquiry is still safely stored in this ledger so no lead is ever lost.
-   - **Message**: the visitor's enquiry message (HTML-sanitised on the server).
-   - **Status**: `NEW` or `HANDLED`.
-3. **Follow-up workflow:** After calling, WhatsApping, or emailing the client back, click **Mark as handled** so your team knows it has been addressed. If additional follow-up is needed later, click **Reopen** to move it back to `NEW`.
-
----
-
-## 4. Writing, Editing & Publishing Blog Posts (`/admin/posts`)
+## 3. Writing, Editing & Publishing Blog Posts (`/admin/posts`)
 
 ### Creating a Draft or Live Article
 
@@ -91,7 +74,7 @@ Every time a visitor submits the form on `/contact`, their enquiry is saved to M
 
 ---
 
-## 5. Managing Downloadable PDF Checklists (`/admin/documents`)
+## 4. Managing Downloadable PDF Checklists (`/admin/documents`)
 
 Visitors only see the **Resources** link in the website footer when at least one PDF document exists in the database:
 

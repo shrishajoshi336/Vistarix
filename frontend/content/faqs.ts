@@ -19,7 +19,7 @@ export const HOME_FAQS: readonly ServiceFaq[] = [
   {
     question: "How do we start an engagement with VCS?",
     answer:
-      "You can request a consultation by phone, email, WhatsApp, or our contact form. We discuss your requirements, review your current records, and confirm the exact scope of work in writing before starting.",
+      "You can reach us directly on +91 81235 12929 by phone or WhatsApp, or email us. We discuss your requirements, review your current records, and confirm the exact scope of work in writing before starting.",
   },
   {
     question:

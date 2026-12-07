@@ -2,8 +2,8 @@
 LOCAL DEVELOPMENT ONLY demo seed script.
 
 Refuses to run when ENV=production. Populates a local admin user, two cautious
-evergreen blog posts, one sample PDF checklist (stored in MongoDB dev_media,
-never on local disk), and one sample enquiry for local testing.
+evergreen blog posts, and one sample PDF checklist (stored in MongoDB dev_media,
+never on local disk) for local testing.
 
 Usage (from `backend/`):
     python -m app.scripts.seed_local
@@ -17,13 +17,12 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
-from app.core.security import hash_ip, hash_password
+from app.core.security import hash_password
 from app.core.settings import get_settings
 from app.db.mongo import close_db, init_db
 from app.models.admin import Admin
 from app.models.dev_media import DevMedia
 from app.models.document import DocumentResource
-from app.models.enquiry import Enquiry
 from app.models.post import Post
 
 
@@ -145,23 +144,6 @@ async def seed_local_data() -> None:
                 file_url=f"/api/v1/media/{media_id}",
                 storage_key=media_id,
                 file_size_bytes=len(SAMPLE_PDF),
-                created_at=now,
-            ).insert()
-
-        # 4. Sample enquiry
-        if await Enquiry.count() == 0:
-            await Enquiry(
-                name="Sample Local Enquiry",
-                company="Demo Retail Pvt Ltd",
-                phone="+91 81235 12929",
-                email="demo-enquiry@example.in",
-                service="accounting-bookkeeping",
-                message="Local seed enquiry for reviewing the admin enquiries table.",
-                consent_at=now,
-                ip_hash=hash_ip("127.0.0.1", settings.ip_hash_salt),
-                user_agent="seed_local/1.0",
-                status="new",
-                email_sent=False,
                 created_at=now,
             ).insert()
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
 import { ContactBand } from "@/components/sections/ContactBand";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
@@ -20,7 +21,7 @@ import {
   buildOrganizationAndServiceJsonLd,
   buildPageMetadata,
 } from "@/lib/seo";
-import { SITE_CONFIG } from "@/lib/site-config";
+import { getWhatsAppHref, isWhatsAppEnabled, SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Vistarix Consulting Services | Bengaluru Finance & Tax",
@@ -81,13 +82,31 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <div className="mt-9 flex flex-wrap items-center gap-4">
+              <div className="mt-9 flex flex-wrap items-center gap-3">
                 <Button href="/services" variant="primary">
                   {HOME_COPY.primaryCta}
                 </Button>
-                <Button href="/contact" variant="secondary">
-                  {HOME_COPY.secondaryCta}
+                <Button
+                  href={SITE_CONFIG.phone.href}
+                  variant="secondary"
+                  data-analytics-event="phone_click"
+                  data-analytics-location="home_hero"
+                >
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  <span>Call {SITE_CONFIG.phone.display}</span>
                 </Button>
+                {isWhatsAppEnabled() ? (
+                  <Button
+                    href={getWhatsAppHref()}
+                    external
+                    variant="secondary"
+                    data-analytics-event="whatsapp_click"
+                    data-analytics-location="home_hero"
+                  >
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <span>WhatsApp</span>
+                  </Button>
+                ) : null}
               </div>
             </div>
 
@@ -118,12 +137,31 @@ export default function HomePage() {
                   <dd className="mt-1">
                     <a
                       href={SITE_CONFIG.phone.href}
+                      data-analytics-event="phone_click"
+                      data-analytics-location="home_aside"
                       className="border-b border-brass font-medium text-ink hover:text-ink-soft"
                     >
                       {SITE_CONFIG.phone.display}
                     </a>
                   </dd>
                 </div>
+                {isWhatsAppEnabled() ? (
+                  <div className="py-3.5">
+                    <dt className="font-label text-[0.68rem] uppercase text-ink-soft">WhatsApp</dt>
+                    <dd className="mt-1">
+                      <a
+                        href={getWhatsAppHref()}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-analytics-event="whatsapp_click"
+                        data-analytics-location="home_aside"
+                        className="border-b border-brass font-medium text-ink hover:text-ink-soft"
+                      >
+                        Message on WhatsApp
+                      </a>
+                    </dd>
+                  </div>
+                ) : null}
               </dl>
             </aside>
           </div>
@@ -204,7 +242,7 @@ export default function HomePage() {
             <SectionHeading
               eyebrow="HOW WE WORK"
               title={
-                <span id="home-process-heading">Three clear steps from enquiry to delivery</span>
+                <span id="home-process-heading">Three clear steps from first call to delivery</span>
               }
               className="mb-12"
             />

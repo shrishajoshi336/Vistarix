@@ -127,7 +127,7 @@ export function Footer({ hasDocuments = false }: { hasDocuments?: boolean }) {
                       data-analytics-location="footer"
                       className="text-ivory underline decoration-brass underline-offset-4 hover:text-ivory-deep"
                     >
-                      Start a WhatsApp enquiry
+                      Start a WhatsApp chat
                     </a>
                   </dd>
                 </div>

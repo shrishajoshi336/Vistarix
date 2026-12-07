@@ -22,10 +22,10 @@ describe("SEO & Structured Data", () => {
       { title: "About Us in Bengaluru", absolute: false, desc: 141 },
       { title: "Accounting, GST & Tax Services in Bengaluru", absolute: false, desc: 147 },
       { title: "Who We Serve in Bengaluru", absolute: false, desc: 138 },
-      { title: "Contact Us in Hanumanthanagar, Bengaluru", absolute: false, desc: 142 },
+      { title: "Contact Us in Hanumanthanagar, Bengaluru", absolute: false, desc: 141 },
       { title: "Blog & Finance Notes", absolute: false, desc: 120 },
       { title: "Resources & PDF Checklists", absolute: false, desc: 90 },
-      { title: "Privacy Policy", absolute: false, desc: 128 },
+      { title: "Privacy Policy", absolute: false, desc: 142 },
       { title: "Disclaimer", absolute: false, desc: 97 },
     ];
 

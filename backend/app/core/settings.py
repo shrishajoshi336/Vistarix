@@ -28,28 +28,16 @@ class Settings(BaseSettings):
     jwt_secret: str = Field(default="dev-only-jwt-key-minimum-32-bytes-placeholder")
     jwt_access_expire_minutes: int = 15
     jwt_refresh_expire_days: int = 7
-    ip_hash_salt: str = Field(default="dev-only-ip-hash-salt-placeholder")
 
     frontend_url: str = "http://localhost:3000"
     cors_origins: str = "http://localhost:3000"
     revalidate_secret: str = Field(default="dev-only-revalidate-placeholder")
-
-    enquiry_to_email: str = "vistarixcs@outlook.com"
-    email_provider: Literal["console", "resend", "brevo"] = "console"
-    email_from: str = "Vistarix Consulting Services <no-reply@example.com>"
-    resend_api_key: str = ""
-    brevo_api_key: str = ""
-    send_ack_email: bool = True
-
-    turnstile_mode: Literal["bypass", "verify"] = "bypass"
-    turnstile_secret_key: str = ""
 
     storage_provider: Literal["memory", "cloudinary"] = "memory"
     cloudinary_cloud_name: str = ""
     cloudinary_api_key: str = ""
     cloudinary_api_secret: str = ""
 
-    rate_limit_enquiry: str = "5/10minutes"
     rate_limit_login: str = "5/15minutes"
 
     # Strictly for automated ENV=test E2E harness; forbidden in production
@@ -64,7 +52,6 @@ class Settings(BaseSettings):
                 raise ValueError("e2e_admin_* settings are forbidden in production.")
             for field_name, val in (
                 ("jwt_secret", self.jwt_secret),
-                ("ip_hash_salt", self.ip_hash_salt),
                 ("revalidate_secret", self.revalidate_secret),
             ):
                 if val.startswith("dev-only-") or len(val) < 16:

@@ -1,7 +1,5 @@
-"""Security helpers: Argon2id passwords, JWT cookies, CSRF check, IP hashing, and nh3 sanitising."""
+"""Security helpers: Argon2id passwords, JWT cookies, CSRF check, and nh3 sanitising."""
 
-import hashlib
-import hmac
 from datetime import UTC, datetime, timedelta
 from typing import Any
 from urllib.parse import urlparse
@@ -61,11 +59,6 @@ def verify_password(password: str, password_hash: str) -> bool:
 def needs_rehash(password_hash: str) -> bool:
     """Check whether an existing Argon2 hash parameters need upgrading."""
     return _password_hasher.check_needs_rehash(password_hash)
-
-
-def hash_ip(raw_ip: str, salt: str) -> str:
-    """One-way HMAC-SHA256 digest of client IP; raw IPs are never stored."""
-    return hmac.new(salt.encode("utf-8"), raw_ip.encode("utf-8"), hashlib.sha256).hexdigest()
 
 
 def extract_client_ip(request: Request) -> str:

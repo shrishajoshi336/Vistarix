@@ -50,7 +50,7 @@ Provision the single admin user (or reset password):
 python -m app.scripts.create_admin
 ```
 
-_(Optional, local development only)_ Seed demo blog post, PDF resource, and enquiry:
+_(Optional, local development only)_ Seed demo blog posts and a sample PDF checklist:
 
 ```bash
 python -m app.scripts.seed_local

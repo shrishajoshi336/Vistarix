@@ -6,6 +6,7 @@ import * as m from "motion/react-m";
 import Link from "next/link";
 import { useState } from "react";
 import type { ServiceItem } from "@/content/services";
+import { getServiceWhatsAppHref, isWhatsAppEnabled, SITE_CONFIG } from "@/lib/site-config";
 
 interface LedgerIndexProps {
   services: readonly ServiceItem[];
@@ -113,8 +114,8 @@ export function LedgerIndex({ services, defaultExpandedSlug }: LedgerIndexProps)
 
                     <div className="flex flex-col justify-between gap-3 border-t border-rule pt-4 lg:col-span-3 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
                       <p className="text-xs leading-relaxed text-ink-soft">
-                        Scope and typical documentation are confirmed in writing during your
-                        consultation.
+                        Scope and typical documentation are confirmed clearly in writing before work
+                        begins.
                       </p>
                       <div className="flex flex-wrap gap-4">
                         <Link
@@ -123,12 +124,26 @@ export function LedgerIndex({ services, defaultExpandedSlug }: LedgerIndexProps)
                         >
                           Full service details
                         </Link>
-                        <Link
-                          href={`/contact?service=${service.slug}`}
+                        <a
+                          href={SITE_CONFIG.phone.href}
+                          data-analytics-event="phone_click"
+                          data-analytics-location="ledger_index"
                           className="inline-flex min-h-[44px] items-center border-b border-rule text-sm font-medium text-ink-soft hover:border-ink hover:text-ink"
                         >
-                          Enquire about this
-                        </Link>
+                          Call {SITE_CONFIG.phone.display}
+                        </a>
+                        {isWhatsAppEnabled() ? (
+                          <a
+                            href={getServiceWhatsAppHref(service.title)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-analytics-event="whatsapp_click"
+                            data-analytics-location="ledger_index"
+                            className="inline-flex min-h-[44px] items-center border-b border-rule text-sm font-medium text-ink-soft hover:border-ink hover:text-ink"
+                          >
+                            WhatsApp
+                          </a>
+                        ) : null}
                       </div>
                     </div>
                   </div>

@@ -5,12 +5,11 @@ const isProd = process.env.NODE_ENV === "production";
 
 const cspDirectives = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://plausible.io",
+  "script-src 'self' 'unsafe-inline' https://plausible.io",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://res.cloudinary.com",
   "font-src 'self' data:",
-  "connect-src 'self' https://challenges.cloudflare.com https://plausible.io",
-  "frame-src https://challenges.cloudflare.com",
+  "connect-src 'self' https://plausible.io",
   "frame-ancestors 'none'",
   "object-src 'none'",
   "base-uri 'self'",

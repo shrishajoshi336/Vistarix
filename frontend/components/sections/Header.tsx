@@ -1,12 +1,12 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { Menu, MessageCircle, Phone, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
-import { SITE_CONFIG } from "@/lib/site-config";
+import { getWhatsAppHref, isWhatsAppEnabled, SITE_CONFIG } from "@/lib/site-config";
 
 export function Header() {
   const pathname = usePathname();
@@ -57,7 +57,7 @@ export function Header() {
         <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-5 sm:px-8">
           <Logo variant="lockup" tone="light-surface" compact={scrolled} />
 
-          <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex">
+          <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex xl:gap-7">
             {SITE_CONFIG.navLinks.map((item) => {
               const active = item.href === "/" ? pathname === "/" : pathname?.startsWith(item.href);
               return (
@@ -65,7 +65,7 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative py-2 text-[0.9375rem] font-medium transition-colors duration-150 ${
+                  className={`relative py-2 text-[0.875rem] font-medium whitespace-nowrap transition-colors duration-150 xl:text-[0.9375rem] ${
                     active ? "text-ink" : "text-ink-soft hover:text-ink"
                   }`}
                 >
@@ -81,10 +81,30 @@ export function Header() {
             })}
           </nav>
 
-          <div className="hidden lg:block">
-            <Button href="/contact" variant="primary" className="px-4 py-2 text-[0.875rem]">
-              Request a consultation
+          <div className="hidden shrink-0 items-center gap-2 lg:flex">
+            <Button
+              href={SITE_CONFIG.phone.href}
+              variant="secondary"
+              data-analytics-event="phone_click"
+              data-analytics-location="header"
+              className="px-3 py-2 text-[0.8125rem] whitespace-nowrap"
+            >
+              <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{SITE_CONFIG.phone.display}</span>
             </Button>
+            {isWhatsAppEnabled() ? (
+              <Button
+                href={getWhatsAppHref()}
+                external
+                variant="primary"
+                data-analytics-event="whatsapp_click"
+                data-analytics-location="header"
+                className="px-3.5 py-2 text-[0.8125rem] whitespace-nowrap"
+              >
+                <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>WhatsApp</span>
+              </Button>
+            ) : null}
           </div>
 
           <button
@@ -148,15 +168,32 @@ export function Header() {
               </ul>
             </nav>
 
-            <div className="mt-8">
+            <div className="mt-8 space-y-3">
               <Button
-                href="/contact"
-                variant="primary"
+                href={SITE_CONFIG.phone.href}
+                variant="secondary"
                 className="w-full justify-center"
                 onClick={closeMobileMenu}
+                data-analytics-event="phone_click"
+                data-analytics-location="mobile_menu"
               >
-                Request a consultation
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                <span>Call {SITE_CONFIG.phone.display}</span>
               </Button>
+              {isWhatsAppEnabled() ? (
+                <Button
+                  href={getWhatsAppHref()}
+                  external
+                  variant="primary"
+                  className="w-full justify-center"
+                  onClick={closeMobileMenu}
+                  data-analytics-event="whatsapp_click"
+                  data-analytics-location="mobile_menu"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <span>Message on WhatsApp</span>
+                </Button>
+              ) : null}
             </div>
           </div>
 

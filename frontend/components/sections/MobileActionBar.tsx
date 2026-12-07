@@ -1,5 +1,4 @@
-import { MessageCircle, Phone, Send } from "lucide-react";
-import Link from "next/link";
+import { MessageCircle, Phone } from "lucide-react";
 import { getWhatsAppHref, isWhatsAppEnabled, SITE_CONFIG } from "@/lib/site-config";
 
 export function MobileActionBar() {
@@ -12,16 +11,16 @@ export function MobileActionBar() {
       className="fixed right-0 bottom-0 left-0 z-40 border-t border-rule bg-ivory-raised lg:hidden"
     >
       <div
-        className={`grid divide-x divide-rule ${whatsappEnabled ? "grid-cols-3" : "grid-cols-2"}`}
+        className={`grid divide-x divide-rule ${whatsappEnabled ? "grid-cols-2" : "grid-cols-1"}`}
       >
         <a
           href={SITE_CONFIG.phone.href}
           data-analytics-event="phone_click"
           data-analytics-location="mobile_bar"
-          className="flex min-h-[52px] items-center justify-center gap-2 px-3 text-sm font-medium text-ink transition-colors hover:bg-ivory-deep"
+          className="flex min-h-[52px] items-center justify-center gap-2 px-3 text-xs font-medium text-ink transition-colors hover:bg-ivory-deep"
         >
-          <Phone className="h-4 w-4" aria-hidden="true" />
-          <span>Call</span>
+          <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{SITE_CONFIG.phone.display}</span>
         </a>
 
         {whatsappEnabled ? (
@@ -31,20 +30,12 @@ export function MobileActionBar() {
             rel="noopener noreferrer"
             data-analytics-event="whatsapp_click"
             data-analytics-location="mobile_bar"
-            className="flex min-h-[52px] items-center justify-center gap-2 px-3 text-sm font-medium text-ink transition-colors hover:bg-ivory-deep"
+            className="flex min-h-[52px] items-center justify-center gap-2 bg-ink px-3 text-sm font-medium text-ivory transition-colors hover:bg-ink-soft"
           >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>WhatsApp</span>
           </a>
         ) : null}
-
-        <Link
-          href="/contact"
-          className="flex min-h-[52px] items-center justify-center gap-2 bg-ink px-3 text-sm font-medium text-ivory transition-colors hover:bg-ink-soft"
-        >
-          <Send className="h-4 w-4" aria-hidden="true" />
-          <span>Enquire</span>
-        </Link>
       </div>
     </div>
   );

@@ -35,6 +35,6 @@ No tax rates, turnover thresholds, statutory due dates, fees, or penalties are h
 
 - [ ] **WhatsApp Number**: Assumed `+91 81235 12929` (`https://wa.me/918123512929`) behind `NEXT_PUBLIC_WHATSAPP_ENABLED`. Confirm if active for client enquiries, or set `NEXT_PUBLIC_WHATSAPP_ENABLED=false`.
 - [ ] **Office Operating Days**: Brochure states `9:30 AM – 7:30 PM` without days of the week. Days are omitted across the UI and omitted from Schema.org `OpeningHoursSpecification`. Confirm operating days (e.g., Monday – Saturday) so they can be added cleanly.
-- [ ] **Privacy Policy (`/privacy-policy`)**: Drafted with India's **Digital Personal Data Protection Act, 2023 (DPDP Act)** in mind (data collected, purpose, retention, access/processor disclosure, email deletion procedure). Have legal counsel or the business owner review before launch.
+- [ ] **Privacy Policy (`/privacy-policy`)**: Drafted with India's **Digital Personal Data Protection Act, 2023 (DPDP Act)** in mind for direct phone, WhatsApp, and email communications (with no web contact forms or tracking cookies). Have legal counsel or the business owner review before launch.
 - [ ] **Final Logo Assets**: Confirm whether `frontend/public/brand/logo-lockup.png` and `logo-mark.png` (derived from `logo.png`) are final or supply final master SVG/PNG files.
 - [ ] **Custom Domain (`SITE_URL`)**: Supply purchased production domain once registered.
