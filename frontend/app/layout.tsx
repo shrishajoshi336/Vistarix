@@ -1,28 +1,33 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import type { ReactNode } from "react";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { getSiteUrl, SITE_CONFIG } from "@/lib/site-config";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const jakarta = localFont({
+  src: "./fonts/PlusJakartaSans-latin.woff2",
+  weight: "500 700",
   display: "swap",
-  variable: "--font-fraunces",
+  variable: "--font-jakarta",
 });
 
-const instrumentSans = Instrument_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const ibmPlexSans = localFont({
+  src: [
+    { path: "./fonts/IBMPlexSans-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/IBMPlexSans-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/IBMPlexSans-600.woff2", weight: "600", style: "normal" },
+  ],
   display: "swap",
-  variable: "--font-instrument-sans",
+  variable: "--font-plex-sans",
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const ibmPlexMono = localFont({
+  src: [
+    { path: "./fonts/IBMPlexMono-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/IBMPlexMono-500.woff2", weight: "500", style: "normal" },
+  ],
   display: "swap",
   preload: false,
   variable: "--font-ibm-plex-mono",
@@ -60,7 +65,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FAF6EA",
+  themeColor: "#F4F0E8",
   colorScheme: "light",
 };
 
@@ -72,7 +77,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html
       lang={SITE_CONFIG.language}
-      className={`${fraunces.variable} ${instrumentSans.variable} ${ibmPlexMono.variable}`}
+      className={`${jakarta.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
     >
       <body>
         <MotionProvider>{children}</MotionProvider>

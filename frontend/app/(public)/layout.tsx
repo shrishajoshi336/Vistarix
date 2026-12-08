@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
-import { MobileActionBar } from "@/components/sections/MobileActionBar";
 import { AnalyticsDelegate } from "@/components/ui/AnalyticsDelegate";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
 import { hasPublishedDocuments } from "@/lib/api-server";
@@ -10,7 +9,7 @@ export default async function PublicLayout({ children }: { children: ReactNode }
   const hasDocuments = await hasPublishedDocuments();
 
   return (
-    <div className="flex min-h-screen flex-col pb-14 lg:pb-0">
+    <div className="flex min-h-screen flex-col">
       <AnalyticsDelegate />
       <a href="#main-content" className="skip-link">
         Skip to main content
@@ -21,7 +20,6 @@ export default async function PublicLayout({ children }: { children: ReactNode }
       </main>
       <Footer hasDocuments={hasDocuments} />
       <FloatingWhatsApp />
-      <MobileActionBar />
     </div>
   );
 }

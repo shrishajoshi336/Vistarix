@@ -17,15 +17,11 @@ export interface ApproachPillar {
 }
 
 export const HOME_COPY = {
-  welcomeHeading: "Welcome to Vistarix Consulting Services!",
   welcomeLead:
-    "We are your trusted partner for accounting, taxation, compliance and financial management solutions.",
-  welcomeBody:
-    "Managing finances and statutory compliances can be challenging for businesses. Our aim is to simplify these responsibilities through reliable, efficient and professional services. Whether you are a startup, entrepreneur, small business or established company, we help you stay financially organised and compliance-ready while you focus on growing your business.",
+    "Structured bookkeeping, GST, TDS, payroll, MIS, and registration support for Bengaluru businesses—delivered against a clear written scope.",
   closingLine:
     "Your business deserves the right financial support. Let us take care of the numbers.",
   primaryCta: "Explore our services",
-  secondaryCta: "Contact us",
 } as const;
 
 export const ABOUT_COPY = {
@@ -77,34 +73,39 @@ export const ABOUT_COPY = {
 export const WHY_CHOOSE_POINTS: readonly WhyChoosePoint[] = [
   {
     number: "01",
-    title: "Reliable Financial Support",
-    description: "Dependable accounting and compliance assistance for your business.",
+    title: "Written Scope Before Start",
+    description:
+      "Every assignment starts with a documented scope, typical document list, and clear boundaries—never vague verbal estimates.",
   },
   {
     number: "02",
-    title: "Accuracy Matters",
-    description: "We focus on maintaining accurate records and quality in every assignment.",
+    title: "Reconciliation-First Books",
+    description:
+      "Bank, party, and Input Tax Credit (ITC) reconciliations are checked before returns or trial balances are prepared.",
   },
   {
     number: "03",
-    title: "Timely Compliance",
+    title: "Predictable Filing Rhythm",
     description:
-      "We help businesses stay organised with statutory filing and compliance requirements.",
+      "Consistent monthly and quarterly cut-off reminders keep GSTR, TDS, PF/ESI, and Professional Tax records orderly.",
   },
   {
     number: "04",
-    title: "Personalised Approach",
-    description: "Solutions aligned with your business needs and requirements.",
+    title: "Matched to Entity Stage",
+    description:
+      "Workflows tailored for sole proprietors, partnership firms, MSMEs, startups, and private limited companies.",
   },
   {
     number: "05",
-    title: "Transparent Communication",
-    description: "Clear communication and professional support throughout our engagement.",
+    title: "Direct Consultant Access",
+    description:
+      "Speak directly by phone, WhatsApp, or at our Banashankari office without ticket queues or handoffs.",
   },
   {
     number: "06",
-    title: "One-Stop Business Support",
-    description: "Accounting, taxation, payroll, MIS and business compliance support in one place.",
+    title: "Accounting to MIS Under One Roof",
+    description:
+      "Day-to-day ledgers feed directly into tax filings, payroll registers, and monthly management reporting.",
   },
 ] as const;
 
@@ -130,9 +131,9 @@ export const HOW_WE_WORK_STEPS: readonly WorkStep[] = [
 ] as const;
 
 export const CONTACT_COPY = {
-  heading: "Let’s Build Your Business Together!",
-  lead: "Looking for reliable accounting, taxation or business compliance support? We would be happy to understand your requirements and help you find the right solutions.",
+  heading: "Speak with our Bengaluru consulting team",
+  lead: "Looking for dependable accounting, taxation, or business compliance support? Reach out directly to review your requirements and confirm a written scope.",
   enquiriesTitle: "Direct Phone, WhatsApp & Email",
   enquiriesBody:
-    "Reach out directly by calling +91 81235 12929, messaging on WhatsApp, or emailing us to discuss your requirements and confirm a clear written scope.",
+    "Call +91 81235 12929, message us on WhatsApp, or write by email during office hours to discuss your records and next steps.",
 } as const;

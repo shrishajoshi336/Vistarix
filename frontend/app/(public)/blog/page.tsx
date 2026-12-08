@@ -5,8 +5,8 @@ import Link from "next/link";
 import { ContactBand } from "@/components/sections/ContactBand";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
-import { DoubleUnderline } from "@/components/ui/DoubleUnderline";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { HeroChoreography, Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getPublishedPosts } from "@/lib/api-server";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
@@ -68,70 +68,82 @@ export default async function BlogIndexPage({
           { name: "Blog", path: "/blog" },
         ])}
       />
-      <section className="mx-auto max-w-[1200px] px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-24">
-        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Blog" }]} />
-
-        <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <SectionHeading
-            as="h1"
-            immediate
-            eyebrow="LEDGER NOTES & UPDATES"
-            title={
-              <>
-                Practical notes on{" "}
-                <DoubleUnderline immediate>finance &amp; compliance</DoubleUnderline>
-              </>
-            }
-            description="Brief articles, procedural checklists, and timely notes prepared by Vistarix Consulting Services."
-          />
-          <Link
-            href="/blog/rss.xml"
-            className="font-label inline-flex min-h-[44px] shrink-0 items-center border border-rule bg-ivory-raised px-4 text-xs uppercase text-ink hover:border-ink"
-          >
-            RSS Feed
-          </Link>
+      <section className="mx-auto max-w-[1240px] px-4 pt-6 pb-16 sm:px-8 sm:pb-24">
+        <div className="mb-4">
+          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Blog" }]} />
         </div>
 
-        {/* Category Filter Bar */}
-        <nav aria-label="Filter articles by category" className="mb-10 border-y border-rule py-3">
-          <ul className="flex flex-wrap gap-2">
-            <li>
-              <Link
-                href="/blog"
-                aria-current={!activeCategory ? "page" : undefined}
-                className={`inline-flex min-h-[40px] items-center rounded-[2px] border px-3.5 text-sm font-medium transition-colors ${
-                  !activeCategory
-                    ? "border-ink bg-ink text-ivory"
-                    : "border-rule bg-ivory-raised text-ink hover:border-ink"
-                }`}
-              >
-                All topics
-              </Link>
-            </li>
-            {categories.map((cat) => {
-              const isSelected = activeCategory.toLowerCase() === cat.toLowerCase();
-              return (
-                <li key={cat}>
-                  <Link
-                    href={`/blog?category=${encodeURIComponent(cat)}`}
-                    aria-current={isSelected ? "page" : undefined}
-                    className={`inline-flex min-h-[40px] items-center rounded-[2px] border px-3.5 text-sm font-medium transition-colors ${
-                      isSelected
-                        ? "border-ink bg-ink text-ivory"
-                        : "border-rule bg-ivory-raised text-ink hover:border-ink"
-                    }`}
-                  >
-                    {cat}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+        <HeroChoreography>
+          <div
+            data-gsap="hero-title"
+            className="relative mb-8 flex flex-col justify-between gap-6 overflow-hidden rounded-[24px] bg-ink px-6 py-8 text-ivory shadow-lg sm:px-10 sm:py-10 lg:flex-row lg:items-end"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(216,177,90,0.2),transparent_50%)]"
+            />
+            <div className="relative z-10">
+              <SectionHeading
+                as="h1"
+                tone="ink"
+                immediate
+                title="Practical notes on finance & compliance"
+                description="Brief articles, procedural checklists, and timely notes prepared by Vistarix Consulting Services."
+              />
+            </div>
+            <Link
+              href="/blog/rss.xml"
+              className="font-label relative z-10 inline-flex min-h-[44px] shrink-0 items-center rounded-full border border-ivory/25 bg-ivory/15 px-4 text-xs text-ivory transition-colors hover:bg-ivory/25"
+            >
+              RSS feed
+            </Link>
+          </div>
+
+          {/* Category Filter Bar */}
+          <nav
+            data-gsap="hero-copy"
+            aria-label="Filter articles by category"
+            className="mb-10 border-y border-rule py-3"
+          >
+            <ul className="flex flex-wrap gap-2">
+              <li>
+                <Link
+                  href="/blog"
+                  aria-current={!activeCategory ? "page" : undefined}
+                  className={`inline-flex min-h-[44px] items-center rounded-full border px-4 text-sm font-medium transition-colors ${
+                    !activeCategory
+                      ? "border-ink bg-ink text-ivory-raised"
+                      : "border-border-control bg-ivory-raised text-ink hover:border-ink"
+                  }`}
+                >
+                  All topics
+                </Link>
+              </li>
+              {categories.map((cat) => {
+                const isSelected = activeCategory.toLowerCase() === cat.toLowerCase();
+                return (
+                  <li key={cat}>
+                    <Link
+                      href={`/blog?category=${encodeURIComponent(cat)}`}
+                      aria-current={isSelected ? "page" : undefined}
+                      className={`inline-flex min-h-[44px] items-center rounded-full border px-4 text-sm font-medium transition-colors ${
+                        isSelected
+                          ? "border-ink bg-ink text-ivory-raised"
+                          : "border-border-control bg-ivory-raised text-ink hover:border-ink"
+                      }`}
+                    >
+                      {cat}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </HeroChoreography>
 
         {postsResult.items.length === 0 ? (
-          <div className="border border-rule bg-ivory-raised p-8 sm:p-12">
-            <p className="font-label text-xs uppercase text-ink-soft">No articles published yet</p>
+          <Reveal className="card-elevated rounded-2xl border border-rule bg-ivory-raised p-8 sm:p-12">
+            <p className="font-label text-xs text-ink-soft">No articles published yet</p>
             <h2 className="font-display mt-3 text-2xl font-medium text-ink sm:text-3xl">
               {activeCategory
                 ? `No published notes under “${activeCategory}” yet.`
@@ -173,7 +185,7 @@ export default async function BlogIndexPage({
                 </Button>
               ) : null}
             </div>
-          </div>
+          </Reveal>
         ) : (
           <>
             <div className="divide-y divide-rule border-y border-rule">
@@ -201,15 +213,11 @@ export default async function BlogIndexPage({
                   ) : null}
 
                   <div className={post.cover_image ? "lg:col-span-9" : "lg:col-span-12"}>
-                    <div className="font-label flex flex-wrap items-center gap-3 text-xs uppercase text-ink-soft">
+                    <div className="font-label flex flex-wrap items-center gap-4 text-xs text-ink-soft">
                       <span>{post.category}</span>
                       {post.published_at ? (
-                        <>
-                          <span aria-hidden="true">·</span>
-                          <time dateTime={post.published_at}>{formatDate(post.published_at)}</time>
-                        </>
+                        <time dateTime={post.published_at}>{formatDate(post.published_at)}</time>
                       ) : null}
-                      <span aria-hidden="true">·</span>
                       <span>{post.reading_time_minutes} min read</span>
                     </div>
 
@@ -229,7 +237,7 @@ export default async function BlogIndexPage({
                     <div className="mt-4">
                       <Link
                         href={`/blog/${post.slug}`}
-                        className="inline-flex min-h-[36px] items-center border-b-[1.5px] border-brass text-sm font-medium text-ink hover:text-ink-soft"
+                        className="inline-flex min-h-[44px] items-center border-b-[1.5px] border-brass text-sm font-medium text-ink hover:text-ink-soft"
                       >
                         Read article
                       </Link>
@@ -241,7 +249,7 @@ export default async function BlogIndexPage({
 
             {postsResult.pages > 1 ? (
               <nav aria-label="Blog pagination" className="mt-10 flex items-center justify-between">
-                <p className="font-label text-xs uppercase text-ink-soft">
+                <p className="font-figure text-xs text-ink-soft">
                   Page {postsResult.page} of {postsResult.pages}
                 </p>
                 <div className="flex gap-3">

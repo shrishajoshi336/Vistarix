@@ -21,15 +21,12 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
               {item.href && !isLast ? (
                 <Link
                   href={item.href}
-                  className="font-label inline-flex min-h-[32px] items-center uppercase text-ink-soft transition-colors hover:text-ink"
+                  className="font-label -my-2 inline-flex min-h-[44px] items-center text-ink-soft transition-colors hover:text-ink"
                 >
                   {item.label}
                 </Link>
               ) : (
-                <span
-                  aria-current={isLast ? "page" : undefined}
-                  className="font-label uppercase text-ink"
-                >
+                <span aria-current={isLast ? "page" : undefined} className="font-label text-ink">
                   {item.label}
                 </span>
               )}

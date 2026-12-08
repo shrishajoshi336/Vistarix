@@ -5,30 +5,46 @@
   --color-ivory-raised: var(--ivory-raised);
   --color-ivory-deep: var(--ivory-deep);
   --color-rule: var(--rule);
+  --color-border-control: var(--border-control);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
   --color-brass: var(--brass);
+  --color-gold-luminous: var(--gold-luminous);
+  --color-gold-tile: var(--gold-tile);
   --color-red-pen: var(--red-pen);
 
-  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-instrument-sans), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-plex-sans), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
   color-scheme: light;
-  --ivory: #faf6ea;
-  --ivory-raised: #fffcf2;
-  --ivory-deep: #efe8d6;
-  --rule: #d9d0bb;
-  --ink: #0f1c36;
-  --ink-soft: #4b5568;
-  --brass: #b08a3e;
-  --red-pen: #b5412c;
+  --ivory: #f4f0e8;
+  --ivory-raised: #fdfbf7;
+  --ivory-deep: #eae2d3;
+  --rule: #d8cebc;
+  --border-control: #7d7362;
+  --ink: #0e1b33;
+  --ink-soft: #4a5260;
+  --accent: #8a6218;
+  --accent-soft: #efe4ca;
+  --accent-ink: #4a3308;
+  --brass: #b89146;
+  --gold-luminous: #d8b15a;
+  --gold-tile: #efe1bd;
+  --red-pen: #9e3424;
+  --shadow-card: 0 1px 2px rgba(14, 27, 51, 0.04), 0 14px 34px -14px rgba(14, 27, 51, 0.12);
+  --text-display: clamp(2.35rem, 1.45rem + 2.8vw, 3.85rem);
+  --text-section: clamp(1.85rem, 1.35rem + 1.5vw, 2.7rem);
 }
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -41,28 +57,59 @@ body {
   background-color: var(--ivory);
   color: var(--ink);
   font-family:
-    var(--font-instrument-sans),
+    var(--font-plex-sans),
     system-ui,
     -apple-system,
     sans-serif;
-  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
   line-height: 1.65;
   font-variant-numeric: lining-nums tabular-nums;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+  text-wrap: pretty;
 }
 
 .font-display {
-  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
-  font-variation-settings:
-    "SOFT" 30,
-    "WONK" 0;
-  letter-spacing: -0.02em;
+  font-family:
+    var(--font-jakarta),
+    system-ui,
+    -apple-system,
+    sans-serif;
+  letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  min-width: 0;
 }
 
 .font-label {
+  font-family:
+    var(--font-plex-sans),
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.font-figure {
   font-family: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
-  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-elevated {
+  box-shadow: var(--shadow-card);
+}
+
+.hero-display-scale {
+  font-size: var(--text-display);
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+}
+
+.section-display-scale {
+  font-size: var(--text-section);
+  line-height: 1.09;
+  letter-spacing: -0.025em;
 }
 
 .measure {

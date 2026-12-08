@@ -27,22 +27,22 @@ export type ButtonProps = ButtonAsButton | ButtonAsLink;
 function getVariantClasses(variant: ButtonVariant, surface: ButtonSurface): string {
   if (variant === "link") {
     return surface === "ink"
-      ? "inline-flex min-h-[44px] items-center gap-2 text-[0.95rem] font-medium text-ivory border-b-[1.5px] border-brass pb-0.5 transition-colors duration-150 hover:text-ivory-deep"
-      : "inline-flex min-h-[44px] items-center gap-2 text-[0.95rem] font-medium text-ink border-b-[1.5px] border-brass pb-0.5 transition-colors duration-150 hover:text-ink-soft";
+      ? "inline-flex min-h-[44px] items-center gap-2 text-[0.9375rem] font-medium text-ivory border-b-[1.5px] border-brass pb-0.5 transition-colors duration-150 hover:text-ivory-deep"
+      : "inline-flex min-h-[44px] items-center gap-2 text-[0.9375rem] font-medium text-accent border-b-[1.5px] border-accent/60 pb-0.5 transition-colors duration-150 hover:border-accent hover:text-accent-ink";
   }
 
   const base =
-    "inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[2px] px-5 py-2.5 text-[0.9375rem] font-medium tracking-[0.01em] transition-colors duration-150 border cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
+    "inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-full px-5 py-2.5 text-[0.9375rem] font-medium tracking-[0.005em] transition-[background-color,border-color,color,transform,box-shadow] duration-150 active:scale-[0.985] border cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
 
   if (variant === "primary") {
     return surface === "ink"
-      ? `${base} bg-ivory text-ink border-ivory hover:bg-ivory-deep`
-      : `${base} bg-ink text-ivory border-ink hover:bg-ink-soft hover:border-ink-soft`;
+      ? `${base} bg-gold-luminous text-ink border-gold-luminous hover:bg-brass hover:border-brass font-semibold shadow-xs`
+      : `${base} bg-ink text-ivory-raised border-ink hover:bg-ink/90 shadow-xs`;
   }
 
   return surface === "ink"
-    ? `${base} bg-transparent text-ivory border-brass hover:bg-ivory/10`
-    : `${base} bg-ivory-raised text-ink border-ink hover:bg-ivory-deep`;
+    ? `${base} bg-ivory/15 text-ivory border-ivory/25 backdrop-blur-sm hover:border-ivory/50 hover:bg-ivory/25`
+    : `${base} bg-ivory-raised text-ink border-border-control hover:border-ink hover:bg-ivory-deep`;
 }
 
 export function Button(props: ButtonProps) {

@@ -1,5 +1,6 @@
 export interface ClientSegment {
   number: string;
+  slug: string;
   title: string;
   shortTitle: string;
   summary: string;
@@ -10,6 +11,7 @@ export interface ClientSegment {
 export const CLIENT_SEGMENTS: readonly ClientSegment[] = [
   {
     number: "01",
+    slug: "proprietorship-businesses",
     title: "Proprietorship Businesses",
     shortTitle: "Proprietorships",
     summary:
@@ -23,6 +25,7 @@ export const CLIENT_SEGMENTS: readonly ClientSegment[] = [
   },
   {
     number: "02",
+    slug: "partnership-firms",
     title: "Partnership Firms",
     shortTitle: "Partnership Firms",
     summary:
@@ -36,6 +39,7 @@ export const CLIENT_SEGMENTS: readonly ClientSegment[] = [
   },
   {
     number: "03",
+    slug: "msmes",
     title: "MSMEs",
     shortTitle: "MSMEs",
     summary:
@@ -49,6 +53,7 @@ export const CLIENT_SEGMENTS: readonly ClientSegment[] = [
   },
   {
     number: "04",
+    slug: "startups-entrepreneurs",
     title: "Startups & Entrepreneurs",
     shortTitle: "Startups & Entrepreneurs",
     summary:
@@ -62,6 +67,7 @@ export const CLIENT_SEGMENTS: readonly ClientSegment[] = [
   },
   {
     number: "05",
+    slug: "private-limited-companies",
     title: "Private Limited Companies",
     shortTitle: "Private Limited Companies",
     summary:

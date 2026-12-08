@@ -18,13 +18,11 @@ export function Footer({ hasDocuments = false }: { hasDocuments?: boolean }) {
             <p className="mt-5 max-w-[38ch] text-sm leading-relaxed text-ivory-deep">
               {SITE_CONFIG.tagline} {SITE_CONFIG.secondaryLine}
             </p>
-            <p className="font-label mt-4 text-[0.7rem] uppercase text-ivory-deep/80">
-              {SITE_CONFIG.descriptor}
-            </p>
+            <p className="mt-4 text-xs text-ivory-deep/85">{SITE_CONFIG.descriptor}</p>
           </div>
 
           <div className="lg:col-span-2">
-            <p className="font-label mb-4 text-xs uppercase text-ivory-deep">Navigation</p>
+            <p className="font-label mb-4 text-xs text-ivory-deep/85">Navigation</p>
             <ul className="space-y-2.5 text-sm">
               {SITE_CONFIG.navLinks.map((item) => (
                 <li key={item.href}>
@@ -38,7 +36,7 @@ export function Footer({ hasDocuments = false }: { hasDocuments?: boolean }) {
               ))}
             </ul>
 
-            <p className="font-label mt-7 mb-3 text-xs uppercase text-ivory-deep">Governance</p>
+            <p className="font-label mt-7 mb-3 text-xs text-ivory-deep/85">Governance</p>
             <ul className="space-y-2 text-sm">
               {utilityLinks.map((item) => (
                 <li key={item.href}>
@@ -54,7 +52,7 @@ export function Footer({ hasDocuments = false }: { hasDocuments?: boolean }) {
           </div>
 
           <div className="lg:col-span-3">
-            <p className="font-label mb-4 text-xs uppercase text-ivory-deep">Services · 01–08</p>
+            <p className="font-label mb-4 text-xs text-ivory-deep/85">Services (01–08)</p>
             <ul className="space-y-2 text-sm">
               {SERVICES.map((service) => (
                 <li key={service.slug}>
@@ -62,9 +60,7 @@ export function Footer({ hasDocuments = false }: { hasDocuments?: boolean }) {
                     href={`/services/${service.slug}`}
                     className="group flex items-baseline gap-2.5 py-1 text-ivory-deep transition-colors hover:text-ivory"
                   >
-                    <span className="font-label text-[0.7rem] text-ivory-deep/75">
-                      {service.number}
-                    </span>
+                    <span className="font-figure text-xs text-ivory-deep/75">{service.number}</span>
                     <span>{service.title}</span>
                   </Link>
                 </li>
@@ -73,16 +69,14 @@ export function Footer({ hasDocuments = false }: { hasDocuments?: boolean }) {
           </div>
 
           <div className="lg:col-span-3">
-            <p className="font-label mb-4 text-xs uppercase text-ivory-deep">Office Ledger</p>
+            <p className="font-label mb-4 text-xs text-ivory-deep/85">Office Ledger</p>
             <dl className="divide-y divide-ivory/15 border-y border-ivory/15 text-sm">
               <div className="py-3">
-                <dt className="font-label text-[0.68rem] uppercase text-ivory-deep/75">Address</dt>
+                <dt className="font-label text-xs text-ivory-deep/80">Address</dt>
                 <dd className="mt-1 leading-relaxed text-ivory">{SITE_CONFIG.address.full}</dd>
               </div>
               <div className="py-3">
-                <dt className="font-label text-[0.68rem] uppercase text-ivory-deep/75">
-                  Telephone
-                </dt>
+                <dt className="font-label text-xs text-ivory-deep/80">Telephone</dt>
                 <dd className="mt-1">
                   <a
                     href={SITE_CONFIG.phone.href}
@@ -95,7 +89,7 @@ export function Footer({ hasDocuments = false }: { hasDocuments?: boolean }) {
                 </dd>
               </div>
               <div className="py-3">
-                <dt className="font-label text-[0.68rem] uppercase text-ivory-deep/75">Email</dt>
+                <dt className="font-label text-xs text-ivory-deep/80">Email</dt>
                 <dd className="mt-1">
                   <a
                     href={SITE_CONFIG.email.href}
@@ -108,16 +102,12 @@ export function Footer({ hasDocuments = false }: { hasDocuments?: boolean }) {
                 </dd>
               </div>
               <div className="py-3">
-                <dt className="font-label text-[0.68rem] uppercase text-ivory-deep/75">
-                  Office hours
-                </dt>
+                <dt className="font-label text-xs text-ivory-deep/80">Office hours</dt>
                 <dd className="mt-1 text-ivory">{SITE_CONFIG.officeHours.hoursOnly}</dd>
               </div>
               {isWhatsAppEnabled() ? (
                 <div className="py-3">
-                  <dt className="font-label text-[0.68rem] uppercase text-ivory-deep/75">
-                    WhatsApp
-                  </dt>
+                  <dt className="font-label text-xs text-ivory-deep/80">WhatsApp</dt>
                   <dd className="mt-1">
                     <a
                       href={getWhatsAppHref()}
@@ -142,7 +132,7 @@ export function Footer({ hasDocuments = false }: { hasDocuments?: boolean }) {
             <p>
               &copy; {currentYear} {SITE_CONFIG.name}. All rights reserved.
             </p>
-            <p className="font-label text-[0.7rem] uppercase">Bengaluru · Karnataka · India</p>
+            <p className="text-xs text-ivory-deep/85">Bengaluru, Karnataka, India</p>
           </div>
         </div>
       </div>

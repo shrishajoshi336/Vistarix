@@ -24,29 +24,62 @@ export const metadata: Metadata = {
 };
 
 const SWATCHES = [
-  { name: "Ivory (Background)", token: "--ivory", hex: "#FAF6EA", bg: "bg-ivory text-ink" },
   {
-    name: "Ivory Raised (Cards/Inputs)",
+    name: "Sandstone Ground (Background)",
+    token: "--ivory",
+    hex: "#F4F0E8",
+    bg: "bg-ivory text-ink",
+  },
+  {
+    name: "Warm Porcelain (Cards/Inputs)",
     token: "--ivory-raised",
-    hex: "#FFFCF2",
+    hex: "#FDFBF7",
     bg: "bg-ivory-raised text-ink",
   },
   {
-    name: "Ivory Deep (Alt Sections)",
+    name: "Parchment Wash (Alt Sections)",
     token: "--ivory-deep",
-    hex: "#EFE8D6",
+    hex: "#EAE2D3",
     bg: "bg-ivory-deep text-ink",
   },
-  { name: "Rule (Hairlines)", token: "--rule", hex: "#D9D0BB", bg: "bg-rule text-ink" },
-  { name: "Ink (Text/Buttons/Dark)", token: "--ink", hex: "#0F1C36", bg: "bg-ink text-ivory" },
   {
-    name: "Ink Soft (Secondary)",
+    name: "Rule (Hairlines)",
+    token: "--rule",
+    hex: "#D8CEBC",
+    bg: "bg-rule text-ink",
+  },
+  {
+    name: "Control Border (3:1+ UI)",
+    token: "--border-control",
+    hex: "#7D7362",
+    bg: "bg-border-control text-ivory-raised",
+  },
+  { name: "Sovereign Navy (Text/Dark)", token: "--ink", hex: "#0E1B33", bg: "bg-ink text-ivory" },
+  {
+    name: "Charcoal Slate (Secondary)",
     token: "--ink-soft",
-    hex: "#4B5568",
+    hex: "#4A5260",
     bg: "bg-ink-soft text-ivory",
   },
-  { name: "Brass (Lines Only)", token: "--brass", hex: "#B08A3E", bg: "bg-brass text-ivory" },
-  { name: "Red Pen (Marks Only)", token: "--red-pen", hex: "#B5412C", bg: "bg-red-pen text-ivory" },
+  {
+    name: "Burnished Gold (Primary Accent)",
+    token: "--accent",
+    hex: "#8A6218",
+    bg: "bg-accent text-ivory-raised",
+  },
+  {
+    name: "Champagne Soft (Status Pills)",
+    token: "--accent-soft",
+    hex: "#EFE4CA",
+    bg: "bg-accent-soft text-accent-ink",
+  },
+  { name: "Metallic Gold (Brand Trim)", token: "--brass", hex: "#B89146", bg: "bg-brass text-ink" },
+  {
+    name: "Copper Oxblood (Alerts)",
+    token: "--red-pen",
+    hex: "#9E3424",
+    bg: "bg-red-pen text-ivory",
+  },
 ];
 
 export default function StyleguidePage() {

@@ -3,8 +3,8 @@ import { Download, MessageCircle, Phone } from "lucide-react";
 import { ContactBand } from "@/components/sections/ContactBand";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
-import { DoubleUnderline } from "@/components/ui/DoubleUnderline";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { HeroChoreography, Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getPublicDocuments } from "@/lib/api-server";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
@@ -38,25 +38,35 @@ export default async function ResourcesPage() {
           { name: "Resources", path: "/resources" },
         ])}
       />
-      <section className="mx-auto max-w-[1200px] px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-24">
-        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Resources" }]} />
+      <section className="mx-auto max-w-[1240px] px-4 pt-6 pb-16 sm:px-8 sm:pb-24">
+        <div className="mb-4">
+          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Resources" }]} />
+        </div>
 
-        <SectionHeading
-          as="h1"
-          immediate
-          eyebrow="RESOURCES · PDF GUIDES"
-          title={
-            <>
-              Downloadable <DoubleUnderline immediate>checklists &amp; guides</DoubleUnderline>
-            </>
-          }
-          description="Reference PDFs and preparation checklists published by our team."
-          className="mb-12"
-        />
+        <HeroChoreography>
+          <div
+            data-gsap="hero-title"
+            className="relative mb-10 overflow-hidden rounded-[24px] bg-ink px-6 py-8 text-ivory shadow-lg sm:px-10 sm:py-10"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(216,177,90,0.2),transparent_50%)]"
+            />
+            <div className="relative z-10">
+              <SectionHeading
+                as="h1"
+                tone="ink"
+                immediate
+                title="Downloadable checklists & guides"
+                description="Reference PDFs and preparation checklists published by our team."
+              />
+            </div>
+          </div>
+        </HeroChoreography>
 
         {documents.length === 0 ? (
-          <div className="border border-rule bg-ivory-raised p-8 sm:p-12">
-            <p className="font-label text-xs uppercase text-ink-soft">No resources uploaded yet</p>
+          <Reveal className="card-elevated rounded-2xl border border-rule bg-ivory-raised p-8 sm:p-12">
+            <p className="font-label text-xs text-ink-soft">No resources uploaded yet</p>
             <h2 className="font-display mt-3 text-2xl font-medium text-ink">
               Reference guides will appear here once published.
             </h2>
@@ -90,17 +100,17 @@ export default async function ResourcesPage() {
                 </Button>
               ) : null}
             </div>
-          </div>
+          </Reveal>
         ) : (
-          <ul className="divide-y divide-rule border-y border-rule bg-ivory-raised">
+          <ul className="card-elevated divide-y divide-rule overflow-hidden rounded-2xl border border-rule bg-ivory-raised">
             {documents.map((doc, idx) => (
               <li
                 key={doc.id}
                 className="grid grid-cols-1 items-center gap-4 px-5 py-6 sm:grid-cols-12 sm:px-6"
               >
                 <div className="sm:col-span-8">
-                  <p className="font-label text-xs uppercase text-ink-soft">
-                    PDF · {String(idx + 1).padStart(2, "0")} · {formatFileSize(doc.file_size_bytes)}
+                  <p className="font-figure text-xs text-ink-soft">
+                    PDF {String(idx + 1).padStart(2, "0")} — {formatFileSize(doc.file_size_bytes)}
                   </p>
                   <h2 className="font-display mt-1.5 text-xl font-medium text-ink sm:text-2xl">
                     {doc.title}
@@ -117,7 +127,7 @@ export default async function ResourcesPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     download
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-ink bg-ink px-4 py-2 text-sm font-medium text-ivory transition-colors hover:bg-ink-soft hover:border-ink-soft"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ink bg-ink px-4 py-2 text-sm font-medium text-ivory-raised transition-colors hover:bg-ink/90"
                   >
                     <Download className="h-4 w-4" aria-hidden="true" />
                     <span>Download PDF</span>

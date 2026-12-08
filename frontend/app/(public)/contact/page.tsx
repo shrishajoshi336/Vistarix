@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
-import { DoubleUnderline } from "@/components/ui/DoubleUnderline";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { HeroChoreography, StaggerGroup, StaggerItem } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CONTACT_COPY } from "@/content/about";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
@@ -19,7 +19,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Contact Vistarix Consulting Services in Banashankari 1st Stage, Hanumanthanagar, Bengaluru. Call +91 81235 12929 or message us on WhatsApp.",
   path: "/contact",
-  eyebrow: "CONTACT VCS",
+  eyebrow: "Contact VCS",
 });
 
 export default function ContactPage() {
@@ -33,27 +33,37 @@ export default function ContactPage() {
           { name: "Contact", path: "/contact" },
         ])}
       />
-      <section className="mx-auto max-w-[1200px] px-5 pt-10 pb-20 sm:px-8 sm:pt-14 sm:pb-24">
-        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Contact" }]} />
+      <section className="bg-ivory pt-4 pb-8 sm:pt-6">
+        <HeroChoreography className="mx-auto max-w-[1240px] px-4 sm:px-8">
+          <div className="mb-4">
+            <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Contact" }]} />
+          </div>
 
-        <SectionHeading
-          as="h1"
-          immediate
-          eyebrow="CONTACT VISTARIX CONSULTING SERVICES"
-          title={
-            <>
-              <DoubleUnderline immediate>{CONTACT_COPY.heading}</DoubleUnderline>
-            </>
-          }
-          description={CONTACT_COPY.lead}
-          className="mb-12"
-        />
+          <div className="relative overflow-hidden rounded-[24px] bg-ink px-6 py-8 text-ivory shadow-lg sm:px-10 sm:py-12">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(216,177,90,0.2),transparent_50%)]"
+            />
+            <div data-gsap="hero-title" className="relative z-10">
+              <SectionHeading
+                as="h1"
+                tone="ink"
+                immediate
+                eyebrow="Contact VCS"
+                title={CONTACT_COPY.heading}
+                description={CONTACT_COPY.lead}
+              />
+            </div>
+          </div>
+        </HeroChoreography>
+      </section>
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <section className="mx-auto max-w-[1240px] px-4 py-10 pb-20 sm:px-8 sm:py-14 sm:pb-24">
+        <StaggerGroup className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Left column: Direct Phone & WhatsApp contact */}
-          <div className="border border-rule bg-ivory-raised p-7 sm:p-9 lg:col-span-6">
-            <p className="font-label text-xs uppercase text-ink-soft">Direct Contact</p>
-            <h2 className="font-display mt-2 text-2xl font-medium text-ink">
+          <StaggerItem className="card-elevated rounded-2xl border border-rule bg-ivory-raised p-7 sm:p-9 lg:col-span-6">
+            <p className="font-label text-xs text-accent">Direct contact</p>
+            <h2 className="font-display mt-2 text-2xl font-semibold text-ink">
               {CONTACT_COPY.enquiriesTitle}
             </h2>
             <p className="measure mt-3 text-[0.98rem] leading-relaxed text-ink-soft">
@@ -61,14 +71,12 @@ export default function ContactPage() {
             </p>
 
             <div className="mt-7 border-t border-rule pt-6">
-              <p className="font-label text-[0.7rem] uppercase text-ink-soft">
-                Phone &amp; WhatsApp Number
-              </p>
+              <p className="font-label text-xs text-ink-soft">Phone and WhatsApp number</p>
               <a
                 href={SITE_CONFIG.phone.href}
                 data-analytics-event="phone_click"
                 data-analytics-location="contact_page"
-                className="font-display mt-2 inline-block border-b-2 border-brass text-3xl font-medium text-ink hover:text-ink-soft sm:text-[2.1rem]"
+                className="font-display mt-2 inline-block border-b-2 border-accent text-3xl font-bold text-ink hover:text-accent sm:text-[2.1rem]"
               >
                 {SITE_CONFIG.phone.display}
               </a>
@@ -101,7 +109,7 @@ export default function ContactPage() {
 
             <dl className="mt-8 divide-y divide-rule border-t border-rule text-sm">
               <div className="py-4">
-                <dt className="font-label flex items-center gap-2 text-[0.7rem] uppercase text-ink-soft">
+                <dt className="font-label flex items-center gap-2 text-xs text-ink-soft">
                   <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Email</span>
                 </dt>
@@ -110,27 +118,29 @@ export default function ContactPage() {
                     href={SITE_CONFIG.email.href}
                     data-analytics-event="email_click"
                     data-analytics-location="contact_page"
-                    className="border-b border-brass font-medium text-ink hover:text-ink-soft"
+                    className="inline-flex min-h-[44px] items-center border-b border-accent/60 font-medium text-accent hover:text-accent-ink"
                   >
                     {SITE_CONFIG.email.address}
                   </a>
                 </dd>
               </div>
             </dl>
-          </div>
+          </StaggerItem>
 
           {/* Right column: Office Address & Hours ledger */}
-          <div className="flex flex-col justify-between border border-rule bg-ivory-raised p-7 sm:p-9 lg:col-span-6">
+          <StaggerItem className="card-elevated flex flex-col justify-between rounded-2xl border border-rule bg-ivory-raised p-7 sm:p-9 lg:col-span-6">
             <div>
-              <p className="font-label text-xs uppercase text-ink-soft">Office Details</p>
-              <p className="font-display mt-2 text-2xl font-medium text-ink">{SITE_CONFIG.name}</p>
-              <p className="mt-1 text-sm italic text-ink-soft">{SITE_CONFIG.tagline}</p>
+              <p className="font-label text-xs text-accent">Office details</p>
+              <p className="font-display mt-2 text-2xl font-semibold text-ink">
+                {SITE_CONFIG.name}
+              </p>
+              <p className="mt-1 text-sm text-ink-soft">{SITE_CONFIG.tagline}</p>
 
               <dl className="mt-6 divide-y divide-rule border-t border-rule text-sm">
                 <div className="py-4">
-                  <dt className="font-label flex items-center gap-2 text-[0.7rem] uppercase text-ink-soft">
+                  <dt className="font-label flex items-center gap-2 text-xs text-ink-soft">
                     <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Office Address</span>
+                    <span>Office address</span>
                   </dt>
                   <dd className="mt-1.5 leading-relaxed text-ink">{SITE_CONFIG.address.full}</dd>
                   <dd className="mt-3">
@@ -138,7 +148,7 @@ export default function ContactPage() {
                       href={getDirectionsHref()}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[36px] items-center gap-1.5 border-b border-brass text-sm font-medium text-ink hover:text-ink-soft"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 border-b border-accent/60 text-sm font-medium text-accent hover:text-accent-ink"
                     >
                       <span>Get directions on Google Maps</span>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -147,7 +157,7 @@ export default function ContactPage() {
                 </div>
 
                 <div className="py-4">
-                  <dt className="font-label text-[0.7rem] uppercase text-ink-soft">Office Hours</dt>
+                  <dt className="font-label text-xs text-ink-soft">Office hours</dt>
                   <dd className="mt-1.5 text-ink">{SITE_CONFIG.officeHours.hoursOnly}</dd>
                 </div>
               </dl>
@@ -159,8 +169,8 @@ export default function ContactPage() {
                 office visits as well as remote discussions by phone or WhatsApp.
               </p>
             </div>
-          </div>
-        </div>
+          </StaggerItem>
+        </StaggerGroup>
       </section>
     </>
   );

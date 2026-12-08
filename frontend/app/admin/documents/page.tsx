@@ -128,7 +128,7 @@ export default function AdminDocumentsPage() {
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="mt-1.5 block w-full rounded-[2px] border border-rule bg-ivory px-3.5 py-2 text-sm text-ink"
+                className="mt-1.5 block w-full rounded-[2px] border border-border-control bg-ivory px-3.5 py-2 text-sm text-ink"
               />
             </div>
             <div>
@@ -155,7 +155,7 @@ export default function AdminDocumentsPage() {
               rows={2}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="mt-1.5 block w-full rounded-[2px] border border-rule bg-ivory px-3.5 py-2 text-sm text-ink"
+              className="mt-1.5 block w-full rounded-[2px] border border-border-control bg-ivory px-3.5 py-2 text-sm text-ink"
             />
           </div>
           <Button type="submit" variant="primary" disabled={busy}>
@@ -190,7 +190,7 @@ export default function AdminDocumentsPage() {
                   >
                     Open PDF
                   </a>
-                  <label className="inline-flex min-h-[38px] cursor-pointer items-center rounded-[2px] border border-rule bg-ivory px-3 text-xs font-medium text-ink hover:border-ink">
+                  <label className="inline-flex min-h-[44px] cursor-pointer items-center rounded-[2px] border border-border-control bg-ivory px-3 text-xs font-medium text-ink hover:border-ink">
                     <span>{replacingId === doc.id ? "Replacing…" : "Replace PDF"}</span>
                     <input
                       type="file"

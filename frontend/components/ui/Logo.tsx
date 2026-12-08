@@ -36,7 +36,7 @@ export function Logo({
         {SITE_CONFIG.wordmark}
       </span>
       <span
-        className={`font-label mt-1.5 flex items-center gap-2 text-[0.65rem] uppercase ${
+        className={`font-label mt-1.5 flex items-center gap-2 text-xs ${
           tone === "dark-surface" ? "text-ivory-deep" : "text-ink-soft"
         }`}
       >

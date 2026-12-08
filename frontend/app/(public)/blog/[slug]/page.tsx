@@ -24,6 +24,13 @@ function formatDate(iso: string | null): string {
   }).format(new Date(iso));
 }
 
+function truncateAtWord(text: string, maxLen: number): string {
+  if (text.length <= maxLen) return text;
+  const sliced = text.slice(0, maxLen);
+  const lastSpace = sliced.lastIndexOf(" ");
+  return lastSpace > 20 ? sliced.slice(0, lastSpace) : sliced;
+}
+
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPublishedPostBySlug(slug);
@@ -31,8 +38,8 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     return { title: "Article Not Found" };
   }
   return buildPageMetadata({
-    title: post.title.slice(0, 49),
-    description: post.excerpt.slice(0, 155),
+    title: truncateAtWord(post.title, 49),
+    description: truncateAtWord(post.excerpt, 155),
     path: `/blog/${post.slug}`,
     eyebrow: post.category,
     type: "article",
@@ -73,15 +80,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         />
 
         <header className="max-w-[68ch] border-b border-rule pb-8">
-          <div className="font-label flex flex-wrap items-center gap-3 text-xs uppercase text-ink-soft">
+          <div className="font-label flex flex-wrap items-center gap-4 text-xs text-ink-soft">
             <span>{post.category}</span>
             {post.published_at ? (
-              <>
-                <span aria-hidden="true">·</span>
-                <time dateTime={post.published_at}>{formatDate(post.published_at)}</time>
-              </>
+              <time dateTime={post.published_at}>{formatDate(post.published_at)}</time>
             ) : null}
-            <span aria-hidden="true">·</span>
             <span>{post.reading_time_minutes} min read</span>
           </div>
 
@@ -126,11 +129,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             aria-labelledby="related-posts-heading"
             className="mt-14 border-t border-rule pt-10"
           >
-            <p
-              id="related-posts-heading"
-              className="font-label mb-6 text-xs uppercase text-ink-soft"
-            >
-              More from the Blog
+            <p id="related-posts-heading" className="font-label mb-6 text-xs text-ink-soft">
+              More from the blog
             </p>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {related.map((item) => (
@@ -139,8 +139,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   href={`/blog/${item.slug}`}
                   className="block border border-rule bg-ivory-raised p-6 transition-colors hover:border-ink"
                 >
-                  <p className="font-label text-xs uppercase text-ink-soft">
-                    {item.category} · {item.reading_time_minutes} min read
+                  <p className="font-label text-xs text-ink-soft">
+                    {item.category} — {item.reading_time_minutes} min read
                   </p>
                   <h2 className="font-display mt-2 text-xl font-medium text-ink">{item.title}</h2>
                   <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.excerpt}</p>

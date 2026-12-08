@@ -1,7 +1,6 @@
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
 import { Button } from "@/components/ui/Button";
-import { RedPenMark } from "@/components/ui/RedPenMark";
 import { SERVICES } from "@/content/services";
 
 export default function NotFoundPage() {
@@ -11,10 +10,7 @@ export default function NotFoundPage() {
       <main className="flex flex-1 items-center py-20">
         <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
           <div className="max-w-[68ch] border border-rule bg-ivory-raised p-8 sm:p-12">
-            <div className="mb-4 flex items-center gap-3">
-              <RedPenMark variant="dash" immediate />
-              <p className="font-label text-xs uppercase text-ink-soft">404 · Page Not Found</p>
-            </div>
+            <p className="font-figure mb-3 text-xs text-ink-soft">404 — Page not found</p>
             <h1 className="font-display text-[clamp(2rem,1.5rem+2vw,3rem)] leading-[1.1] font-medium text-ink">
               This ledger page does not exist.
             </h1>

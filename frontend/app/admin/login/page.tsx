@@ -60,7 +60,7 @@ export default function AdminLoginPage() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1.5 block w-full rounded-[2px] border border-rule bg-ivory px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
+              className="mt-1.5 block w-full rounded-[2px] border border-border-control bg-ivory px-3.5 py-2.5 text-sm text-ink focus:border-ink"
             />
           </div>
 
@@ -75,7 +75,7 @@ export default function AdminLoginPage() {
               autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1.5 block w-full rounded-[2px] border border-rule bg-ivory px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
+              className="mt-1.5 block w-full rounded-[2px] border border-border-control bg-ivory px-3.5 py-2.5 text-sm text-ink focus:border-ink"
             />
           </div>
 

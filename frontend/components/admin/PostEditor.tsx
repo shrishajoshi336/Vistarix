@@ -243,7 +243,7 @@ export function PostEditor({ existingPost, initialNotice }: PostEditorProps) {
   };
 
   const inputClass =
-    "mt-1.5 block w-full rounded-[2px] border border-rule bg-ivory px-3.5 py-2 text-sm text-ink focus:border-ink focus:outline-none";
+    "mt-1.5 block w-full rounded-[2px] border border-border-control bg-ivory px-3.5 py-2 text-sm text-ink focus:border-ink";
 
   return (
     <div className="space-y-8">
@@ -469,7 +469,7 @@ export function PostEditor({ existingPost, initialNotice }: PostEditorProps) {
                     className={`min-h-[34px] rounded-[2px] border px-2.5 text-xs font-medium cursor-pointer ${
                       btn.active
                         ? "border-ink bg-ink text-ivory"
-                        : "border-rule bg-ivory-raised text-ink hover:border-ink"
+                        : "border-border-control bg-ivory-raised text-ink hover:border-ink"
                     }`}
                   >
                     {btn.label}
@@ -486,7 +486,7 @@ export function PostEditor({ existingPost, initialNotice }: PostEditorProps) {
                   onChange={(e) => setInlineAltPrompt(e.target.value)}
                   placeholder="Alt text for inline image (required)"
                   aria-label="Alt text for inline image"
-                  className="min-w-[220px] flex-1 rounded-[2px] border border-rule bg-ivory px-3 py-1.5 text-xs text-ink"
+                  className="min-w-[220px] flex-1 rounded-[2px] border border-border-control bg-ivory px-3 py-1.5 text-xs text-ink"
                 />
                 <input
                   ref={inlineImgInputRef}

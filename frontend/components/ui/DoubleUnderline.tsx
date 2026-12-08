@@ -24,7 +24,7 @@ export function DoubleUnderline({
 
   if (immediate) {
     return (
-      <span className={`relative inline-block pb-1.5 ${className}`}>
+      <span className={`relative inline-block pb-2.5 ${className}`}>
         <span>{children}</span>
         <span
           aria-hidden="true"
@@ -39,7 +39,7 @@ export function DoubleUnderline({
   }
 
   return (
-    <span className={`relative inline-block pb-1.5 ${className}`}>
+    <span className={`relative inline-block pb-2.5 ${className}`}>
       <span>{children}</span>
       <m.span
         aria-hidden="true"

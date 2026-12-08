@@ -25,7 +25,7 @@ export default function GlobalError({
 
       <main className="mx-auto my-12 w-full max-w-[1200px]">
         <div className="max-w-[68ch] border border-rule bg-ivory-raised p-8 sm:p-12">
-          <p className="font-label text-xs uppercase text-ink-soft">500 · Unexpected Error</p>
+          <p className="font-figure text-xs text-ink-soft">500 — Unexpected error</p>
           <h1 className="font-display mt-3 text-[clamp(1.85rem,1.5rem+1.6vw,2.75rem)] leading-[1.12] font-medium text-ink">
             Something went wrong while loading this page.
           </h1>
@@ -52,7 +52,7 @@ export default function GlobalError({
       </main>
 
       <div className="mx-auto w-full max-w-[1200px] border-t border-rule pt-6 text-xs text-ink-soft">
-        {SITE_CONFIG.name} · {SITE_CONFIG.address.city}
+        {SITE_CONFIG.name}, {SITE_CONFIG.address.city}
       </div>
     </div>
   );

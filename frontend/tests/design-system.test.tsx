@@ -1,10 +1,12 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ContactBand } from "@/components/sections/ContactBand";
+import { DeliverablePreview } from "@/components/sections/DeliverablePreview";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { LedgerIndex } from "@/components/sections/LedgerIndex";
 import { MobileActionBar } from "@/components/sections/MobileActionBar";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
+import { FinancialScopeCard } from "@/components/ui/FinancialScopeCard";
 import { HOME_FAQS } from "@/content/faqs";
 import { SERVICES } from "@/content/services";
 import { getServiceWhatsAppHref, SITE_CONFIG } from "@/lib/site-config";
@@ -68,5 +70,30 @@ describe("Direct Phone & WhatsApp Contact Surfaces", () => {
       .getAllByRole("link", { name: /whatsapp/i })
       .find((el) => el.getAttribute("href")?.includes("GST%20Services"));
     expect(serviceWaLink).toBeDefined();
+  });
+});
+
+describe("DeliverablePreview", () => {
+  it("switches deliverable cycles via accessible tabs", () => {
+    render(<DeliverablePreview />);
+    const gstTab = screen.getByRole("tab", { name: /gst & itc cycle/i });
+    expect(gstTab).toHaveAttribute("aria-selected", "false");
+
+    fireEvent.click(gstTab);
+    expect(gstTab).toHaveAttribute("aria-selected", "true");
+    expect(screen.getAllByText(/GSTR-1 draft & summary/i).length).toBeGreaterThanOrEqual(1);
+  });
+});
+
+describe("FinancialScopeCard", () => {
+  it("switches entity stage tabs and updates matching guide link", () => {
+    render(<FinancialScopeCard />);
+    const propTab = screen.getByRole("tab", { name: /proprietorship/i });
+    fireEvent.click(propTab);
+    expect(propTab).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("link", { name: /view proprietorship guide/i })).toHaveAttribute(
+      "href",
+      "/who-we-serve#proprietorship-businesses"
+    );
   });
 });

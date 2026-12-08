@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
-import { MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Phone, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { ContactBand } from "@/components/sections/ContactBand";
+import { DeliverablePreview } from "@/components/sections/DeliverablePreview";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { LedgerIndex } from "@/components/sections/LedgerIndex";
-import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { Button } from "@/components/ui/Button";
-import { DoubleUnderline } from "@/components/ui/DoubleUnderline";
+import { FinancialScopeCard } from "@/components/ui/FinancialScopeCard";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { Logo } from "@/components/ui/Logo";
-import { RedPenMark } from "@/components/ui/RedPenMark";
-import { HairlineRule, HeadlineReveal, Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { HeroChoreography, Reveal, StaggerGroup, StaggerItem } from "@/components/ui/Reveal";
 import { HOME_COPY, HOW_WE_WORK_STEPS, WHY_CHOOSE_POINTS } from "@/content/about";
 import { HOME_FAQS } from "@/content/faqs";
 import { CLIENT_SEGMENTS, WHO_WE_SERVE_CLOSING, WHO_WE_SERVE_INTRO } from "@/content/segments";
@@ -28,7 +25,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Accounting, bookkeeping, GST registration and return filing, TDS, MIS, payroll, ITR, Professional Tax and business registration support in Bengaluru.",
   path: "/",
-  eyebrow: "BENGALURU · ACCOUNTING & COMPLIANCE",
+  eyebrow: "Bengaluru Accounting & Compliance",
   absoluteTitle: true,
 });
 
@@ -37,296 +34,504 @@ export default function HomePage() {
     <>
       <JsonLd data={buildOrganizationAndServiceJsonLd()} />
       <JsonLd data={buildFaqPageJsonLd(HOME_FAQS)} />
-      {/* 1. Hero */}
-      <section
-        aria-labelledby="home-hero-heading"
-        className="relative overflow-hidden border-b border-rule"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-12 -right-24 hidden w-[560px] opacity-[0.065] lg:block"
-        >
-          <Logo variant="mark" decorative />
-        </div>
 
-        <div className="mx-auto max-w-[1200px] px-5 pt-12 pb-16 sm:px-8 sm:pt-16 sm:pb-24">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-9">
-              <div className="mb-6 flex items-center gap-3">
-                <RedPenMark variant="dash" immediate />
-                <p className="font-label text-xs uppercase text-ink-soft">
-                  {SITE_CONFIG.heroLabel}
-                </p>
+      {/* 1. Framed Sovereign Navy Hero Panel + Floating Practice Scope Card (Zeifmans UI Pattern) */}
+      <section aria-labelledby="home-hero-heading" className="bg-ivory pt-3 pb-8 sm:pt-4">
+        <HeroChoreography className="mx-auto max-w-[1240px] px-4 sm:px-8">
+          <div
+            data-gsap="hero-lift-trigger"
+            className="relative overflow-hidden rounded-[24px] bg-ink px-5 pt-7 pb-0 text-ivory shadow-lg sm:px-9 sm:py-8"
+          >
+            {/* Subtle atmospheric lighting & architectural ledger grid lines (zero fake photos) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_78%_18%,rgba(216,177,90,0.22),transparent_48%),radial-gradient(circle_at_12%_88%,rgba(184,145,70,0.14),transparent_45%)]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-[0.06]"
+              style={{
+                backgroundImage:
+                  "linear-gradient(to right, #FDFBF7 1px, transparent 1px), linear-gradient(to bottom, #FDFBF7 1px, transparent 1px)",
+                backgroundSize: "56px 56px",
+              }}
+            />
+
+            {/* Top hero pill strip matching reference corner pills */}
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
+              <div className="inline-flex items-center gap-2 rounded-full border border-ivory/15 bg-ivory/10 px-3.5 py-1.5 text-xs font-medium text-ivory-deep backdrop-blur-md">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-gold-luminous" />
+                <span>{SITE_CONFIG.heroLabel}</span>
               </div>
 
-              <HeadlineReveal
-                as="h1"
-                immediate
-                className="font-display text-[clamp(2.35rem,1.75rem+2.8vw,4rem)] leading-[1.06] font-medium text-ink"
-              >
-                <span id="home-hero-heading">
-                  Simplifying finance.{" "}
-                  <DoubleUnderline immediate>Strengthening businesses.</DoubleUnderline>
-                </span>
-              </HeadlineReveal>
-
-              <div className="mt-8 space-y-4">
-                <p className="font-display text-xl font-medium text-ink sm:text-2xl">
-                  {HOME_COPY.welcomeHeading}
-                </p>
-                <p className="measure text-[1.125rem] font-medium leading-[1.6] text-ink">
-                  {HOME_COPY.welcomeLead}
-                </p>
-                <p className="measure text-[1.0625rem] leading-[1.68] text-ink-soft">
-                  {HOME_COPY.welcomeBody}
-                </p>
-              </div>
-
-              <div className="mt-9 flex flex-wrap items-center gap-3">
-                <Button href="/services" variant="primary">
-                  {HOME_COPY.primaryCta}
-                </Button>
-                <Button
-                  href={SITE_CONFIG.phone.href}
-                  variant="secondary"
-                  data-analytics-event="phone_click"
-                  data-analytics-location="home_hero"
-                >
-                  <Phone className="h-4 w-4" aria-hidden="true" />
-                  <span>Call {SITE_CONFIG.phone.display}</span>
-                </Button>
-                {isWhatsAppEnabled() ? (
-                  <Button
-                    href={getWhatsAppHref()}
-                    external
-                    variant="secondary"
-                    data-analytics-event="whatsapp_click"
-                    data-analytics-location="home_hero"
-                  >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                    <span>WhatsApp</span>
-                  </Button>
-                ) : null}
+              <div className="hidden items-center gap-2 rounded-full border border-ivory/15 bg-ivory/10 px-3.5 py-1.5 text-xs font-medium text-ivory-deep backdrop-blur-md sm:inline-flex">
+                <ShieldCheck className="h-3.5 w-3.5 text-gold-luminous" aria-hidden="true" />
+                <span>Written scope confirmed before start</span>
               </div>
             </div>
 
-            <aside className="flex flex-col justify-end lg:col-span-3">
-              <dl className="divide-y divide-rule border-y border-rule bg-ivory-raised/70 px-5 text-sm">
-                <div className="py-3.5">
-                  <dt className="font-label text-[0.68rem] uppercase text-ink-soft">
-                    Brand Promise
-                  </dt>
-                  <dd className="mt-1 font-medium text-ink">{SITE_CONFIG.tagline}</dd>
+            {/* Hero 12-column composition */}
+            <div className="relative z-10 mt-6 grid grid-cols-1 items-start gap-8 lg:mt-7 lg:grid-cols-12 lg:items-center lg:gap-10">
+              <div
+                data-gsap="hero-copy-column"
+                className="relative z-10 origin-top max-md:will-change-transform lg:col-span-7"
+              >
+                <div data-gsap="hero-title">
+                  <h1
+                    id="home-hero-heading"
+                    className="font-display hero-display-scale font-semibold text-ivory"
+                  >
+                    <span className="block text-ivory">Simplifying finance.</span>
+                    <span className="mt-1 block text-gold-luminous">Strengthening businesses.</span>
+                  </h1>
                 </div>
-                <div className="py-3.5">
-                  <dt className="font-label text-[0.68rem] uppercase text-ink-soft">Location</dt>
-                  <dd className="mt-1 text-ink">
+
+                <p
+                  data-gsap="hero-copy"
+                  className="measure mt-5 text-[1.03rem] leading-[1.68] text-ivory-deep sm:text-[1.1rem]"
+                >
+                  {HOME_COPY.welcomeLead}
+                </p>
+
+                <div data-gsap="hero-actions" className="mt-7 flex flex-wrap items-center gap-3">
+                  <Button href="/services" variant="primary" surface="ink">
+                    <span>{HOME_COPY.primaryCta}</span>
+                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-ink text-ivory">
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                  </Button>
+                  <Button
+                    href={SITE_CONFIG.phone.href}
+                    variant="secondary"
+                    surface="ink"
+                    data-analytics-event="phone_click"
+                    data-analytics-location="home_hero"
+                  >
+                    <Phone className="h-4 w-4 text-gold-luminous" aria-hidden="true" />
+                    <span>Call {SITE_CONFIG.phone.display}</span>
+                  </Button>
+                </div>
+              </div>
+
+              <div data-gsap="hero-stage" className="relative z-30 min-w-0 lg:col-span-5">
+                <div
+                  data-gsap="hero-lift-target"
+                  className="origin-top max-md:will-change-transform"
+                >
+                  <FinancialScopeCard />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* 4-Column Horizontal Overview Row directly below framed hero (matching Image 1 & 2) */}
+          <div data-gsap="hero-rule" className="mt-8 border-b border-rule pb-8">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+              <p className="font-label pt-1 text-xs font-medium text-ink-soft lg:col-span-2">
+                Practice overview
+              </p>
+
+              <dl className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-10 lg:grid-cols-4">
+                <div>
+                  <dt className="font-label text-xs text-accent">Advisory scope</dt>
+                  <dd className="mt-1 text-sm font-semibold text-ink">
+                    Written scope confirmed before start
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-label text-xs text-accent">Office location</dt>
+                  <dd className="mt-1 text-sm text-ink">
                     Banashankari 1st Stage, {SITE_CONFIG.address.city}
                   </dd>
                 </div>
-                <div className="py-3.5">
-                  <dt className="font-label text-[0.68rem] uppercase text-ink-soft">
-                    Office hours
-                  </dt>
-                  <dd className="mt-1 text-ink">{SITE_CONFIG.officeHours.hoursOnly}</dd>
-                </div>
-                <div className="py-3.5">
-                  <dt className="font-label text-[0.68rem] uppercase text-ink-soft">
-                    Direct telephone
-                  </dt>
-                  <dd className="mt-1">
-                    <a
-                      href={SITE_CONFIG.phone.href}
-                      data-analytics-event="phone_click"
-                      data-analytics-location="home_aside"
-                      className="border-b border-brass font-medium text-ink hover:text-ink-soft"
-                    >
-                      {SITE_CONFIG.phone.display}
-                    </a>
-                  </dd>
+                <div>
+                  <dt className="font-label text-xs text-accent">Office hours</dt>
+                  <dd className="mt-1 text-sm text-ink">{SITE_CONFIG.officeHours.hoursOnly}</dd>
                 </div>
                 {isWhatsAppEnabled() ? (
-                  <div className="py-3.5">
-                    <dt className="font-label text-[0.68rem] uppercase text-ink-soft">WhatsApp</dt>
-                    <dd className="mt-1">
+                  <div>
+                    <dt className="font-label text-xs text-accent">Direct messaging</dt>
+                    <dd className="mt-0.5">
                       <a
                         href={getWhatsAppHref()}
                         target="_blank"
                         rel="noopener noreferrer"
                         data-analytics-event="whatsapp_click"
-                        data-analytics-location="home_aside"
-                        className="border-b border-brass font-medium text-ink hover:text-ink-soft"
+                        data-analytics-location="home_strip"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-ink underline decoration-brass underline-offset-4 hover:text-accent"
                       >
-                        Message on WhatsApp
+                        <span>Message on WhatsApp</span>
+                        <ArrowRight className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                       </a>
                     </dd>
                   </div>
-                ) : null}
+                ) : (
+                  <div>
+                    <dt className="font-label text-xs text-accent">Email</dt>
+                    <dd className="mt-0.5">
+                      <a
+                        href={SITE_CONFIG.email.href}
+                        className="inline-flex min-h-[40px] items-center text-sm font-medium text-ink underline decoration-brass underline-offset-4 hover:text-accent"
+                      >
+                        {SITE_CONFIG.email.address}
+                      </a>
+                    </dd>
+                  </div>
+                )}
               </dl>
-            </aside>
+            </div>
           </div>
-        </div>
+        </HeroChoreography>
       </section>
 
-      {/* 2. Ledger Index of the eight services */}
-      <section aria-labelledby="home-services-heading" className="py-16 sm:py-24">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-          <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <SectionHeading
-              eyebrow="OUR SERVICES · 01–08"
-              title={
-                <span id="home-services-heading">Structured accounting, tax and compliance</span>
-              }
-              description="Eight focused consulting services for individuals, startups, MSMEs, and companies in Bengaluru. Expand any ledger row to review inclusions, or open its full guide."
-            />
-            <Button href="/services" variant="link" className="shrink-0">
-              View complete services directory
-            </Button>
-          </div>
+      {/* 2. Asymmetric Bento Feature Grid ("More than technical expertise..." pattern from Image 2) */}
+      <section aria-labelledby="home-why-heading" className="bg-ivory py-14 sm:py-20">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-8">
+          <Reveal>
+            <div className="mb-10 grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <p className="font-label mb-2.5 inline-flex items-center gap-2 text-xs text-accent">
+                  <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
+                  <span>Why Vistarix</span>
+                </p>
+                <h2
+                  id="home-why-heading"
+                  className="font-display section-display-scale font-semibold text-ink"
+                >
+                  <span className="block text-ink">Steady numbers,</span>
+                  <span className="block text-ink-soft/80">clear accountability.</span>
+                </h2>
+              </div>
 
-          <LedgerIndex services={SERVICES} />
-        </div>
-      </section>
-
-      {/* 3. Why Choose VCS — six numbered rows */}
-      <section
-        aria-labelledby="home-why-heading"
-        className="border-y border-rule bg-ivory-deep py-16 sm:py-24"
-      >
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <SectionHeading
-                eyebrow="WHY CHOOSE VCS"
-                title={
-                  <span id="home-why-heading">
-                    Steady numbers, <DoubleUnderline>clear accountability</DoubleUnderline>
-                  </span>
-                }
-                description="Built around accuracy, written scope, and consistent communication rather than guesswork."
-              />
-              <div className="mt-6 flex items-center gap-2.5 text-sm text-ink-soft">
-                <RedPenMark variant="tick" />
-                <span>Business &amp; financial consulting service</span>
+              <div className="lg:col-span-5">
+                <p className="measure text-base leading-[1.65] text-ink-soft">
+                  Built around written scope, pre-filing reconciliation checks, and direct
+                  consultant access from initial onboarding through recurring returns.
+                </p>
+                <div className="mt-5">
+                  <Link
+                    href="/about"
+                    className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-border-control bg-ivory-raised py-1.5 pr-1.5 pl-4 text-sm font-medium text-ink transition-colors hover:border-ink"
+                  >
+                    <span>About our practice</span>
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-gold-tile text-ink transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                  </Link>
+                </div>
               </div>
             </div>
+          </Reveal>
 
-            <div className="lg:col-span-8">
-              <ol className="divide-y divide-rule border-y border-rule">
-                {WHY_CHOOSE_POINTS.map((point) => (
-                  <li
-                    key={point.number}
-                    className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-6"
-                  >
-                    <span className="font-label text-xs uppercase text-ink-soft sm:col-span-2">
-                      {point.number}
-                    </span>
-                    <h3 className="font-display text-xl font-medium text-ink sm:col-span-4">
-                      {point.title}
+          <StaggerGroup className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+            {/* Left Large Dark Navy Bento Block: 3-Step Onboarding & Execution Process */}
+            <StaggerItem className="relative flex flex-col justify-between overflow-hidden rounded-2xl bg-ink p-7 text-ivory shadow-sm sm:p-9 lg:col-span-5">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(216,177,90,0.18),transparent_55%)]"
+              />
+              <div className="relative z-10">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-label text-xs text-gold-luminous">
+                    01–03 Engagement Flow
+                  </span>
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-ivory/10 text-gold-luminous">
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </div>
+                <h3
+                  id="home-process-heading"
+                  className="font-display mt-3 text-2xl font-semibold text-ivory sm:text-[1.7rem]"
+                >
+                  Three steps from first call to recurring delivery
+                </h3>
+
+                <ol className="mt-6 space-y-4 border-t border-ivory/15 pt-5">
+                  {HOW_WE_WORK_STEPS.map((item, idx) => (
+                    <li key={item.step} className="flex items-start gap-3.5">
+                      <span className="font-figure mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold-luminous/20 text-xs font-semibold text-gold-luminous">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <div>
+                        <p className="text-sm font-semibold text-ivory">{item.title}</p>
+                        <p className="mt-1 text-xs leading-relaxed text-ivory-deep">
+                          {item.description}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              <div className="relative z-10 mt-7 border-t border-ivory/15 pt-5">
+                <Link
+                  href="/services"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-gold-luminous px-5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-brass"
+                >
+                  <span>Explore all 8 services</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </StaggerItem>
+
+            {/* Right Asymmetric Bento Stack: Top Dark Block + Bottom Champagne & Porcelain Pair */}
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-7">
+              {/* Top full-span Navy Bento tile */}
+              <StaggerItem className="rounded-2xl bg-ink p-7 text-ivory shadow-sm sm:col-span-2 sm:p-8">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="font-label text-xs text-gold-luminous">Core practice tenets</p>
+                    <h3 className="font-display mt-2 text-2xl font-semibold text-ivory">
+                      {WHY_CHOOSE_POINTS[0]!.title} &amp; {WHY_CHOOSE_POINTS[1]!.title}
                     </h3>
-                    <p className="text-[0.96rem] leading-[1.6] text-ink-soft sm:col-span-6">
-                      {point.description}
+                  </div>
+                  <Link
+                    href="/services"
+                    aria-label="Inspect our service tracks"
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold-luminous text-ink transition-transform hover:scale-105"
+                  >
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+
+                <div className="mt-6 grid grid-cols-1 gap-6 border-t border-ivory/15 pt-5 sm:grid-cols-2">
+                  <div>
+                    <p className="font-figure text-xs text-gold-luminous">
+                      {WHY_CHOOSE_POINTS[0]!.number}
                     </p>
-                  </li>
-                ))}
-              </ol>
+                    <p className="mt-1 text-base font-semibold text-ivory">
+                      {WHY_CHOOSE_POINTS[0]!.title}
+                    </p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-ivory-deep">
+                      {WHY_CHOOSE_POINTS[0]!.description}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-figure text-xs text-gold-luminous">
+                      {WHY_CHOOSE_POINTS[1]!.number}
+                    </p>
+                    <p className="mt-1 text-base font-semibold text-ivory">
+                      {WHY_CHOOSE_POINTS[1]!.title}
+                    </p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-ivory-deep">
+                      {WHY_CHOOSE_POINTS[1]!.description}
+                    </p>
+                  </div>
+                </div>
+              </StaggerItem>
+
+              {/* Bottom-left Warm Champagne Gold Bento highlight */}
+              <StaggerItem className="flex flex-col justify-between rounded-2xl bg-gold-tile p-6 text-ink sm:p-7">
+                <div>
+                  <p className="font-figure text-xs font-semibold text-accent-ink">
+                    {WHY_CHOOSE_POINTS[2]!.number} — {WHY_CHOOSE_POINTS[3]!.number}
+                  </p>
+                  <h3 className="font-display mt-2 text-xl font-semibold text-ink">
+                    {WHY_CHOOSE_POINTS[2]!.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink/85">
+                    {WHY_CHOOSE_POINTS[2]!.description}
+                  </p>
+                </div>
+                <div className="mt-5 border-t border-ink/15 pt-4">
+                  <p className="text-sm font-semibold text-ink">{WHY_CHOOSE_POINTS[3]!.title}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-ink/80">
+                    {WHY_CHOOSE_POINTS[3]!.description}
+                  </p>
+                </div>
+              </StaggerItem>
+
+              {/* Bottom-right Porcelain Raised Bento tile */}
+              <StaggerItem className="card-elevated flex flex-col justify-between rounded-2xl border border-rule bg-ivory-raised p-6 sm:p-7">
+                <div>
+                  <p className="font-figure text-xs font-medium text-accent">
+                    {WHY_CHOOSE_POINTS[4]!.number} — {WHY_CHOOSE_POINTS[5]!.number}
+                  </p>
+                  <h3 className="font-display mt-2 text-xl font-semibold text-ink">
+                    {WHY_CHOOSE_POINTS[4]!.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                    {WHY_CHOOSE_POINTS[4]!.description}
+                  </p>
+                </div>
+                <div className="mt-5 border-t border-rule pt-4">
+                  <p className="text-sm font-semibold text-ink">{WHY_CHOOSE_POINTS[5]!.title}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-soft">
+                    {WHY_CHOOSE_POINTS[5]!.description}
+                  </p>
+                </div>
+              </StaggerItem>
             </div>
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 
-      {/* 4. How we work — three steps */}
-      <section aria-labelledby="home-process-heading" className="py-16 sm:py-24">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+      {/* 3. Numbered Segment Pill Matrix ("Deep expertise in the industries..." pattern from Image 2) */}
+      <section
+        aria-labelledby="home-serve-heading"
+        className="border-y border-rule bg-ivory-raised/70 py-14 sm:py-20"
+      >
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-8">
           <Reveal>
-            <SectionHeading
-              eyebrow="HOW WE WORK"
-              title={
-                <span id="home-process-heading">Three clear steps from first call to delivery</span>
-              }
-              className="mb-12"
-            />
-            <ProcessSteps steps={HOW_WE_WORK_STEPS} />
+            <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <p className="font-label mb-2 inline-flex items-center gap-2 text-xs text-accent">
+                  <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
+                  <span>Client segments</span>
+                </p>
+                <h2
+                  id="home-serve-heading"
+                  className="font-display section-display-scale font-semibold text-ink"
+                >
+                  <span className="block text-ink">Support across every stage</span>
+                  <span className="block text-ink-soft/80">of business growth.</span>
+                </h2>
+              </div>
+              <p className="measure text-base leading-[1.65] text-ink-soft lg:col-span-5">
+                {WHO_WE_SERVE_INTRO}
+              </p>
+            </div>
+
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              {CLIENT_SEGMENTS.map((segment) => (
+                <Link
+                  key={segment.number}
+                  href={`/who-we-serve#${segment.slug}`}
+                  className="group inline-flex min-h-[48px] items-center gap-3 rounded-full border border-rule bg-ivory-raised py-2 pr-5 pl-2.5 text-sm font-medium text-ink shadow-2xs transition-colors hover:border-brass hover:bg-gold-tile/35"
+                >
+                  <span className="font-figure inline-flex h-8 w-8 items-center justify-center rounded-full bg-gold-tile text-xs font-semibold text-accent-ink">
+                    {segment.number}
+                  </span>
+                  <span>{segment.title}</span>
+                </Link>
+              ))}
+
+              <Link
+                href="/who-we-serve"
+                className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-ink py-2 pr-2.5 pl-5 text-sm font-semibold text-ivory-raised shadow-xs transition-colors hover:bg-ink/90"
+              >
+                <span>Explore segment guides</span>
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-gold-luminous text-ink transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </span>
+              </Link>
+            </div>
           </Reveal>
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-        <HairlineRule />
-      </div>
-
-      {/* 5. Who we serve */}
-      <section aria-labelledby="home-serve-heading" className="py-16 sm:py-24">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <SectionHeading
-                eyebrow="WHO WE SERVE"
-                title={
-                  <span id="home-serve-heading">Support across every stage of business growth</span>
-                }
-                description={WHO_WE_SERVE_INTRO}
-              />
-              <p className="measure mt-5 text-[1rem] leading-[1.65] text-ink-soft">
-                {WHO_WE_SERVE_CLOSING}
-              </p>
-              <div className="mt-7">
-                <Button href="/who-we-serve" variant="link">
-                  Explore segment guides
-                </Button>
+      {/* 4. Service Directory (01–08) */}
+      <section aria-labelledby="home-services-heading" className="bg-ivory py-16 sm:py-22">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-8">
+          <Reveal>
+            <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+              <div>
+                <p className="font-label mb-2 inline-flex items-center gap-2 text-xs text-accent">
+                  <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
+                  <span>Services 01–08</span>
+                </p>
+                <h2
+                  id="home-services-heading"
+                  className="font-display section-display-scale font-semibold text-ink"
+                >
+                  <span className="block text-ink">Structured accounting,</span>
+                  <span className="block text-ink-soft/80">tax and compliance.</span>
+                </h2>
               </div>
+              <Link
+                href="/services"
+                className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border border-border-control bg-ivory-raised py-1.5 pr-1.5 pl-4 text-sm font-medium text-ink transition-colors hover:border-ink"
+              >
+                <span>View complete services directory</span>
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-gold-tile text-ink transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </Link>
             </div>
 
-            <div className="lg:col-span-7">
-              <ul className="divide-y divide-rule border-y border-rule bg-ivory-raised">
-                {CLIENT_SEGMENTS.map((segment) => (
-                  <li key={segment.number} className="px-5 py-5 sm:px-6">
-                    <Link
-                      href="/who-we-serve"
-                      className="group flex items-baseline justify-between gap-4"
-                    >
-                      <div>
-                        <span className="font-label text-xs uppercase text-ink-soft">
-                          Segment {segment.number}
-                        </span>
-                        <h3 className="font-display mt-1 text-xl font-medium text-ink group-hover:text-ink-soft">
-                          {segment.title}
-                        </h3>
-                      </div>
-                      <span className="font-label text-xs uppercase text-ink-soft group-hover:text-ink">
-                        View needs
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+            <LedgerIndex services={SERVICES} />
+          </Reveal>
         </div>
       </section>
 
-      {/* 6. Top five FAQs */}
+      {/* 5. Deliverable Cycles & Advisory Scope Callout */}
       <section
-        aria-labelledby="home-faq-heading"
-        className="border-t border-rule bg-ivory-deep/55 py-16 sm:py-24"
+        aria-labelledby="home-deliverables-heading"
+        className="border-t border-rule bg-ivory-deep/45 py-16 sm:py-22"
       >
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <SectionHeading
-                eyebrow="COMMON QUESTIONS"
-                title={<span id="home-faq-heading">Frequently asked questions</span>}
-                description="Clear answers on our consulting scope, Bengaluru location, and onboarding process."
-              />
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-8">
+          <Reveal>
+            <div className="mb-8 grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <p className="font-label mb-2 inline-flex items-center gap-2 text-xs text-accent">
+                  <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
+                  <span>Working-paper flow</span>
+                </p>
+                <h2
+                  id="home-deliverables-heading"
+                  className="font-display section-display-scale font-semibold text-ink"
+                >
+                  <span className="block text-ink">What each recurring</span>
+                  <span className="block text-ink-soft/80">cycle delivers.</span>
+                </h2>
+              </div>
+              <p className="measure text-base leading-[1.65] text-ink-soft lg:col-span-5">
+                Inspect client inputs, verification checks, and outputs prepared across monthly
+                books, GST returns, and employee payroll cycles.
+              </p>
             </div>
-            <div className="lg:col-span-8">
+
+            <DeliverablePreview />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 6. Top Five FAQs + Warm Champagne Advisory Clarification Note */}
+      <section aria-labelledby="home-faq-heading" className="bg-ivory py-16 sm:py-22">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-8">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-6">
+            <Reveal className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
+              <p className="font-label mb-2 inline-flex items-center gap-2 text-xs text-accent">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
+                <span>Client clarity</span>
+              </p>
+              <h2
+                id="home-faq-heading"
+                className="font-display section-display-scale font-semibold text-ink"
+              >
+                <span className="block text-ink">Frequently asked</span>
+                <span className="block text-ink-soft/80">questions.</span>
+              </h2>
+              <p className="measure mt-4 text-base leading-[1.65] text-ink-soft">
+                Clear answers on our consulting scope, Bengaluru location, and onboarding process.
+              </p>
+            </Reveal>
+
+            <Reveal
+              className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1"
+              delay={0.06}
+            >
               <FaqAccordion items={HOME_FAQS} />
-            </div>
+            </Reveal>
+
+            <Reveal className="lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-end">
+              <div className="rounded-2xl bg-gold-tile p-6 text-ink sm:p-7">
+                <p className="font-label text-xs font-semibold text-accent-ink">
+                  Advisory commitment
+                </p>
+                <p className="font-display mt-2.5 text-lg leading-[1.45] font-medium text-ink">
+                  “{WHO_WE_SERVE_CLOSING}”
+                </p>
+                <p className="mt-4 border-t border-ink/15 pt-3 text-xs leading-relaxed text-ink/80">
+                  {SITE_CONFIG.disclaimer}
+                </p>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* 7. Dark Contact Band */}
+      {/* 7. Framed Sovereign Navy Contact Band */}
       <ContactBand />
     </>
   );
