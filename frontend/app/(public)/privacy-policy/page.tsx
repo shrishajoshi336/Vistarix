@@ -10,7 +10,7 @@ import { SITE_CONFIG } from "@/lib/site-config";
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
   description:
-    "How Vistarix Consulting Services handles personal details shared directly by phone, WhatsApp, or email and operates without tracking cookies.",
+    "How Vistarix Consulting Services handles personal details shared by phone, WhatsApp, or email and manages website analytics.",
   path: "/privacy-policy",
   eyebrow: "PRIVACY POLICY",
 });
@@ -51,9 +51,12 @@ export default function PrivacyPolicyPage() {
               <h2>1. Information handling on this website</h2>
               <p>
                 Our public website provides informational service guides, blog articles, and
-                reference documents. It does not include web contact forms, public user accounts, or
-                advertising and cross-site tracking cookies. Aggregate, cookie-free page view counts
-                are measured via Vercel Web Analytics solely to understand public page traffic.
+                reference documents. It does not include web contact forms or public user accounts.
+                Aggregate, cookie-free page view counts are measured via Vercel Web Analytics, and
+                Google Tag Manager may be used to manage aggregate analytics and enquiry link click
+                measurement. Tags configured through Google Tag Manager may use analytics storage or
+                browser cookies in accordance with Google’s privacy policies; you can manage or
+                clear cookies in your browser settings at any time.
               </p>
               <p>
                 If you choose to reach out via the direct telephone link, WhatsApp link, or email

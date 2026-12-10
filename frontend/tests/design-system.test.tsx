@@ -113,13 +113,19 @@ describe("VercelAnalytics", () => {
     ).toEqual({ type: "pageview", url: "https://vistarix.in/services/gst-services" });
 
     const calls: Array<[string, unknown?]> = [];
+    const gtagCalls: Array<unknown[]> = [];
     window.va = (event, properties) => {
       calls.push([event, properties]);
+    };
+    window.gtag = (...args) => {
+      gtagCalls.push(args);
     };
     trackEvent("whatsapp_click", { location: "header" });
     expect(calls).toEqual([
       ["event", { name: "whatsapp_click", data: { location: "header" }, options: undefined }],
     ]);
+    expect(gtagCalls).toEqual([["event", "whatsapp_click", { location: "header" }]]);
     delete window.va;
+    delete window.gtag;
   });
 });

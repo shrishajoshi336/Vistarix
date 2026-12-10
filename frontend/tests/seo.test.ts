@@ -9,7 +9,7 @@ import {
   buildPageMetadata,
   TITLE_SUFFIX,
 } from "@/lib/seo";
-import { getSiteUrl, SITE_CONFIG } from "@/lib/site-config";
+import { getGtmId, getSiteUrl, SITE_CONFIG } from "@/lib/site-config";
 
 describe("SEO & Structured Data", () => {
   it("keeps all static and service SEO titles <= 60 chars and descriptions <= 155 chars", () => {
@@ -25,7 +25,7 @@ describe("SEO & Structured Data", () => {
       { title: "Contact Us in Hanumanthanagar, Bengaluru", absolute: false, desc: 141 },
       { title: "Blog & Finance Notes", absolute: false, desc: 120 },
       { title: "Resources & PDF Checklists", absolute: false, desc: 90 },
-      { title: "Privacy Policy", absolute: false, desc: 142 },
+      { title: "Privacy Policy", absolute: false, desc: 123 },
       { title: "Disclaimer", absolute: false, desc: 97 },
     ];
 
@@ -60,6 +60,26 @@ describe("SEO & Structured Data", () => {
       else process.env.SITE_URL = prevSiteUrl;
       if (prevProdUrl === undefined) delete process.env.VERCEL_PROJECT_PRODUCTION_URL;
       else process.env.VERCEL_PROJECT_PRODUCTION_URL = prevProdUrl;
+    }
+  });
+
+  it("resolves and validates the Google Tag Manager container ID safely", () => {
+    const prevGtmId = process.env.NEXT_PUBLIC_GTM_ID;
+    try {
+      delete process.env.NEXT_PUBLIC_GTM_ID;
+      expect(getGtmId()).toBe("GTM-T7V4Z8FZ");
+
+      process.env.NEXT_PUBLIC_GTM_ID = "gtm-abc123";
+      expect(getGtmId()).toBe("GTM-ABC123");
+
+      process.env.NEXT_PUBLIC_GTM_ID = "false";
+      expect(getGtmId()).toBeNull();
+
+      process.env.NEXT_PUBLIC_GTM_ID = "invalid<script>";
+      expect(getGtmId()).toBeNull();
+    } finally {
+      if (prevGtmId === undefined) delete process.env.NEXT_PUBLIC_GTM_ID;
+      else process.env.NEXT_PUBLIC_GTM_ID = prevGtmId;
     }
   });
 

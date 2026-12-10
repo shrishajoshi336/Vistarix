@@ -106,3 +106,14 @@ export function getDirectionsHref(): string {
   const query = `${SITE_CONFIG.name}, ${SITE_CONFIG.address.full}`;
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
+
+export const DEFAULT_GTM_ID = "GTM-T7V4Z8FZ";
+
+export function getGtmId(): string | null {
+  const configured = process.env.NEXT_PUBLIC_GTM_ID?.trim();
+  if (configured === "false" || configured === "none" || configured === "off") {
+    return null;
+  }
+  const candidate = configured || DEFAULT_GTM_ID;
+  return /^(?:G|GTM|GT|AW|DC)-[A-Z0-9]+$/i.test(candidate) ? candidate.toUpperCase() : null;
+}

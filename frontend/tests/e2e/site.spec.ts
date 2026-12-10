@@ -46,6 +46,16 @@ test.describe("Vistarix End-to-End Verification", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
 
+    // Google tag GTM-T7V4Z8FZ is installed once inside <head> with dataLayer and gtag initialised
+    await expect(
+      page.locator('head script[src="https://www.googletagmanager.com/gtm.js?id=GTM-T7V4Z8FZ"]')
+    ).toHaveCount(1);
+    const hasGoogleTag = await page.evaluate(() => {
+      const w = window as unknown as { gtag?: unknown; dataLayer?: unknown[] };
+      return typeof w.gtag === "function" && Array.isArray(w.dataLayer) && w.dataLayer.length >= 1;
+    });
+    expect(hasGoogleTag).toBe(true);
+
     // Header & Hero expose phone number and WhatsApp directly; no consultation form CTA exists
     await expect(page.getByRole("link", { name: /request a consultation/i })).toHaveCount(0);
     await expect(

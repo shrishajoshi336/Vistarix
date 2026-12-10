@@ -49,11 +49,13 @@ Keep Name, Address, and Phone (**NAP**) **character-for-character identical** to
 
 ---
 
-## 5. Cookie-Free Analytics (Vercel Web Analytics & Optional Plausible)
+## 5. Website Analytics (Vercel Web Analytics, Google Tag & Optional Plausible)
 
 1. **Vercel Web Analytics (wired in `frontend/app/layout.tsx`):**
    - Open your project in Vercel → **Analytics** tab → click **Enable**.
    - Deploy once so `/_vercel/insights/script.js` becomes active on `https://vistarix.in` (private `/admin/*` routes are excluded automatically via `beforeSend`).
    - Aggregate page views and custom click goals (`phone_click`, `whatsapp_click`, `email_click` wired in `frontend/lib/analytics.ts`) operate without cookies.
-2. **Optional Plausible Analytics:**
+2. **Google Tag Manager / Google Tag (`GTM-T7V4Z8FZ`):**
+   - Installed globally in `frontend/app/layout.tsx` via `getGtmId()` (defaults to `GTM-T7V4Z8FZ`, overridable or disableable via `NEXT_PUBLIC_GTM_ID`), with strict CSP directives updated in `frontend/next.config.ts` and click event forwarding (`phone_click`, `whatsapp_click`, `email_click`) wired in `frontend/lib/analytics.ts`.
+3. **Optional Plausible Analytics:**
    - Set `NEXT_PUBLIC_PLAUSIBLE_DOMAIN=<your-domain>` in Vercel environment variables and redeploy if you also want Plausible reporting.

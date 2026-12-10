@@ -4,7 +4,7 @@ import Script from "next/script";
 import type { ReactNode } from "react";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { VercelAnalytics } from "@/components/ui/VercelAnalytics";
-import { getSiteUrl, SITE_CONFIG } from "@/lib/site-config";
+import { getGtmId, getSiteUrl, SITE_CONFIG } from "@/lib/site-config";
 import "./globals.css";
 
 const jakarta = localFont({
@@ -71,6 +71,7 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  const gtmId = getGtmId();
   const plausibleDomain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
   const plausibleScriptUrl =
     process.env.NEXT_PUBLIC_PLAUSIBLE_SCRIPT_URL || "https://plausible.io/js/script.js";
@@ -80,6 +81,24 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       lang={SITE_CONFIG.language}
       className={`${jakarta.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
     >
+      <head>
+        {gtmId ? (
+          <>
+            <script
+              async
+              src={`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`}
+            />
+            <script
+              id="google-tag-init"
+              dangerouslySetInnerHTML={{
+                __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+              }}
+            />
+          </>
+        ) : null}
+      </head>
       <body>
         <MotionProvider>{children}</MotionProvider>
         <VercelAnalytics />
