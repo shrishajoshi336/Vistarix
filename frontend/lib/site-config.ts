@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   shortName: "VCS",
   wordmark: "VISTARIX",
   descriptor: "Accounting, Tax, Compliance & Finance Operations",
-  heroLabel: "Bengaluru accounting, tax & compliance advisory",
+  heroLabel: "Vistarix Consulting Services, Bengaluru",
   tagline: "Your success, our commitment.",
   secondaryLine: "Simplifying finance. Strengthening businesses.",
   locale: "en-IN",
@@ -65,9 +65,26 @@ export const SITE_CONFIG = {
 } as const;
 
 export function getSiteUrl(): string {
-  const configured =
-    process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-  return configured.trim().replace(/\/+$/, "");
+  const configured = (process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || "").trim();
+  const vercelProdHost = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  const vercelProdUrl = vercelProdHost ? `https://${vercelProdHost}` : "";
+
+  const rawCandidate =
+    configured.includes(",") && vercelProdUrl
+      ? vercelProdUrl
+      : configured.split(",")[0]?.trim() || vercelProdUrl || "http://localhost:3000";
+
+  const withScheme = /^https?:\/\//i.test(rawCandidate)
+    ? rawCandidate
+    : rawCandidate.startsWith("localhost") || rawCandidate.startsWith("127.")
+      ? `http://${rawCandidate}`
+      : `https://${rawCandidate}`;
+
+  try {
+    return new URL(withScheme).origin;
+  } catch {
+    return "http://localhost:3000";
+  }
 }
 
 export function isWhatsAppEnabled(): boolean {

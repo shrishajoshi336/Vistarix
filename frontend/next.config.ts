@@ -5,11 +5,11 @@ const isProd = process.env.NODE_ENV === "production";
 
 const cspDirectives = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"} https://plausible.io`,
+  `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"} https://va.vercel-scripts.com https://plausible.io`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://res.cloudinary.com",
   "font-src 'self' data:",
-  "connect-src 'self' https://plausible.io",
+  "connect-src 'self' https://va.vercel-scripts.com https://vitals.vercel-insights.com https://plausible.io",
   "frame-ancestors 'none'",
   "object-src 'none'",
   "base-uri 'self'",

@@ -6,7 +6,11 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { HeroChoreography, StaggerGroup, StaggerItem } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CONTACT_COPY } from "@/content/about";
-import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildOrganizationAndServiceJsonLd,
+  buildPageMetadata,
+} from "@/lib/seo";
 import {
   getDirectionsHref,
   getWhatsAppHref,
@@ -33,6 +37,7 @@ export default function ContactPage() {
           { name: "Contact", path: "/contact" },
         ])}
       />
+      <JsonLd data={buildOrganizationAndServiceJsonLd()} />
       <section className="bg-ivory pt-4 pb-8 sm:pt-6">
         <HeroChoreography className="mx-auto max-w-[1240px] px-4 sm:px-8">
           <div className="mb-4">

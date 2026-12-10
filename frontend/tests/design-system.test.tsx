@@ -7,8 +7,10 @@ import { LedgerIndex } from "@/components/sections/LedgerIndex";
 import { MobileActionBar } from "@/components/sections/MobileActionBar";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
 import { FinancialScopeCard } from "@/components/ui/FinancialScopeCard";
+import { filterPrivateRoutes } from "@/components/ui/VercelAnalytics";
 import { HOME_FAQS } from "@/content/faqs";
 import { SERVICES } from "@/content/services";
+import { trackEvent } from "@/lib/analytics";
 import { getServiceWhatsAppHref, SITE_CONFIG } from "@/lib/site-config";
 
 describe("FaqAccordion", () => {
@@ -95,5 +97,29 @@ describe("FinancialScopeCard", () => {
       "href",
       "/who-we-serve#proprietorship-businesses"
     );
+  });
+});
+
+describe("VercelAnalytics", () => {
+  it("excludes private admin/styleguide routes and forwards contact click events", () => {
+    expect(
+      filterPrivateRoutes({ type: "pageview", url: "https://vistarix.in/admin/login" })
+    ).toBeNull();
+    expect(
+      filterPrivateRoutes({ type: "pageview", url: "https://vistarix.in/_styleguide" })
+    ).toBeNull();
+    expect(
+      filterPrivateRoutes({ type: "pageview", url: "https://vistarix.in/services/gst-services" })
+    ).toEqual({ type: "pageview", url: "https://vistarix.in/services/gst-services" });
+
+    const calls: Array<[string, unknown?]> = [];
+    window.va = (event, properties) => {
+      calls.push([event, properties]);
+    };
+    trackEvent("whatsapp_click", { location: "header" });
+    expect(calls).toEqual([
+      ["event", { name: "whatsapp_click", data: { location: "header" }, options: undefined }],
+    ]);
+    delete window.va;
   });
 });

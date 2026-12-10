@@ -75,18 +75,25 @@ test.describe("Vistarix End-to-End Verification", () => {
       page.locator("main").getByRole("link", { name: /message on whatsapp/i })
     ).toHaveAttribute("href", /https:\/\/wa\.me\/918123512929/);
 
-    // Mobile action bar exposes Call number and WhatsApp directly with no Enquire tab
+    // Mobile viewport exposes the floating WhatsApp action plus Call and WhatsApp inside the menu drawer
     await page.setViewportSize({ width: 360, height: 800 });
-    const mobileBar = page.getByRole("region", { name: "Quick contact actions" });
-    await expect(mobileBar.getByRole("link", { name: /\+91 81235 12929/ })).toHaveAttribute(
+    const floatingWhatsApp = page.getByRole("link", {
+      name: /message vistarix consulting services on whatsapp/i,
+    });
+    await expect(floatingWhatsApp).toBeVisible();
+    await expect(floatingWhatsApp).toHaveAttribute("href", /https:\/\/wa\.me\/918123512929/);
+
+    await page.getByRole("button", { name: /open navigation menu/i }).click();
+    const mobileMenu = page.getByRole("dialog", { name: "Site navigation" });
+    await expect(mobileMenu.getByRole("link", { name: /call \+91 81235 12929/i })).toHaveAttribute(
       "href",
       "tel:+918123512929"
     );
-    await expect(mobileBar.getByRole("link", { name: /whatsapp/i })).toHaveAttribute(
+    await expect(mobileMenu.getByRole("link", { name: /message on whatsapp/i })).toHaveAttribute(
       "href",
       /https:\/\/wa\.me\/918123512929/
     );
-    await expect(mobileBar.getByRole("link", { name: /enquire/i })).toHaveCount(0);
+    await expect(mobileMenu.getByRole("link", { name: /enquire|consultation/i })).toHaveCount(0);
   });
 
   test("admin login, create/publish/unpublish post, sitemap/RSS sync, and PDF upload/delete", async ({

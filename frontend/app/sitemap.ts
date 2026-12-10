@@ -5,6 +5,8 @@ import { getSiteUrl } from "@/lib/site-config";
 
 export const dynamic = "force-dynamic";
 
+const STATIC_LAST_MODIFIED = new Date("2026-12-10T00:00:00.000Z");
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl();
   const [postSlugs, hasDocs] = await Promise.all([
@@ -13,19 +15,60 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
 
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${siteUrl}/`, changeFrequency: "weekly", priority: 1.0 },
-    { url: `${siteUrl}/about`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${siteUrl}/services`, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${siteUrl}/who-we-serve`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${siteUrl}/blog`, changeFrequency: "daily", priority: 0.8 },
-    { url: `${siteUrl}/contact`, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${siteUrl}/privacy-policy`, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${siteUrl}/disclaimer`, changeFrequency: "yearly", priority: 0.3 },
+    {
+      url: `${siteUrl}/`,
+      lastModified: STATIC_LAST_MODIFIED,
+      changeFrequency: "weekly",
+      priority: 1.0,
+    },
+    {
+      url: `${siteUrl}/about`,
+      lastModified: STATIC_LAST_MODIFIED,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${siteUrl}/services`,
+      lastModified: STATIC_LAST_MODIFIED,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${siteUrl}/who-we-serve`,
+      lastModified: STATIC_LAST_MODIFIED,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${siteUrl}/blog`,
+      lastModified: STATIC_LAST_MODIFIED,
+      changeFrequency: "daily",
+      priority: 0.8,
+    },
+    {
+      url: `${siteUrl}/contact`,
+      lastModified: STATIC_LAST_MODIFIED,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${siteUrl}/privacy-policy`,
+      lastModified: STATIC_LAST_MODIFIED,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: `${siteUrl}/disclaimer`,
+      lastModified: STATIC_LAST_MODIFIED,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
   ];
 
   if (hasDocs) {
     staticRoutes.push({
       url: `${siteUrl}/resources`,
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: "weekly",
       priority: 0.6,
     });
@@ -33,6 +76,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const serviceRoutes: MetadataRoute.Sitemap = SERVICES.map((service) => ({
     url: `${siteUrl}/services/${service.slug}`,
+    lastModified: STATIC_LAST_MODIFIED,
     changeFrequency: "monthly",
     priority: 0.85,
   }));

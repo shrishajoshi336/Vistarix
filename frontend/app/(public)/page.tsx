@@ -21,9 +21,9 @@ import {
 import { getWhatsAppHref, isWhatsAppEnabled, SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Vistarix Consulting Services | Bengaluru Finance & Tax",
+  title: "Vistarix Consulting Services | Bookkeeping, GST & Tax",
   description:
-    "Accounting, bookkeeping, GST registration and return filing, TDS, MIS, payroll, ITR, Professional Tax and business registration support in Bengaluru.",
+    "Accounting, bookkeeping, GST filing, TDS, MIS, payroll, ITR, Professional Tax & business registration in Hanumanthanagar, Bengaluru. Call +91 81235 12929.",
   path: "/",
   eyebrow: "Bengaluru Accounting & Compliance",
   absoluteTitle: true,

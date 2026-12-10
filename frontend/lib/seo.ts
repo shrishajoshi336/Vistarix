@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import type { ServiceFaq, ServiceItem } from "@/content/services";
+import { SERVICES, type ServiceFaq, type ServiceItem } from "@/content/services";
 import type { PublicPostDetail } from "@/lib/api-server";
-import { getSiteUrl, SITE_CONFIG } from "@/lib/site-config";
+import { getSiteUrl, getWhatsAppHref, isWhatsAppEnabled, SITE_CONFIG } from "@/lib/site-config";
 
 export const TITLE_SUFFIX = ` | ${SITE_CONFIG.wordmark.charAt(0)}${SITE_CONFIG.wordmark.slice(1).toLowerCase()}`;
 
@@ -31,9 +31,20 @@ export function buildPageMetadata(input: {
     alternates: {
       canonical: input.path,
     },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-snippet": -1,
+        "max-image-preview": "large",
+        "max-video-preview": -1,
+      },
+    },
     openGraph: {
       type: input.type ?? "website",
-      locale: SITE_CONFIG.locale,
+      locale: SITE_CONFIG.locale.replace("-", "_"),
       siteName: SITE_CONFIG.name,
       title: input.absoluteTitle ? input.title : `${input.title}${TITLE_SUFFIX}`,
       description: input.description,
@@ -61,34 +72,74 @@ export function buildOrganizationAndServiceJsonLd() {
     postalCode: SITE_CONFIG.address.postalCode,
     addressCountry: "IN",
   };
+  const areaServed = [
+    { "@type": "City", name: SITE_CONFIG.address.city },
+    { "@type": "State", name: SITE_CONFIG.address.state },
+  ];
 
   return {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        url: siteUrl,
+        name: SITE_CONFIG.name,
+        alternateName: SITE_CONFIG.wordmark,
+        inLanguage: SITE_CONFIG.language,
+        publisher: {
+          "@id": `${siteUrl}/#organization`,
+        },
+      },
       {
         "@type": "Organization",
         "@id": `${siteUrl}/#organization`,
         name: SITE_CONFIG.name,
         alternateName: SITE_CONFIG.shortName,
         url: siteUrl,
-        logo: `${siteUrl}${SITE_CONFIG.brandAssets.lockupSrc}`,
+        logo: {
+          "@type": "ImageObject",
+          url: `${siteUrl}${SITE_CONFIG.brandAssets.lockupSrc}`,
+        },
         email: SITE_CONFIG.email.address,
         telephone: SITE_CONFIG.phone.display,
         address,
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            telephone: SITE_CONFIG.phone.display,
+            email: SITE_CONFIG.email.address,
+            contactType: "customer service",
+            areaServed: "IN",
+            ...(isWhatsAppEnabled() ? { url: getWhatsAppHref() } : {}),
+          },
+        ],
       },
       {
         "@type": "AccountingService",
         "@id": `${siteUrl}/#accounting-service`,
         name: SITE_CONFIG.name,
-        description: SITE_CONFIG.secondaryLine,
+        description:
+          "Vistarix Consulting Services provides accounting, bookkeeping, GST, TDS, MIS reporting, payroll, ITR, Professional Tax and business registration support in Hanumanthanagar, Banashankari, Bengaluru.",
         url: siteUrl,
         image: `${siteUrl}${SITE_CONFIG.brandAssets.lockupSrc}`,
         telephone: SITE_CONFIG.phone.display,
         email: SITE_CONFIG.email.address,
         address,
-        areaServed: {
-          "@type": "City",
-          name: SITE_CONFIG.address.city,
+        areaServed,
+        knowsAbout: SERVICES.map((service) => service.title),
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Accounting, Tax & Business Compliance Services",
+          itemListElement: SERVICES.map((service) => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: service.title,
+              description: service.shortDescription,
+              url: `${siteUrl}/services/${service.slug}`,
+            },
+          })),
         },
         parentOrganization: {
           "@id": `${siteUrl}/#organization`,
@@ -139,10 +190,10 @@ export function buildServiceJsonLd(service: ServiceItem) {
     provider: {
       "@id": `${siteUrl}/#accounting-service`,
     },
-    areaServed: {
-      "@type": "City",
-      name: SITE_CONFIG.address.city,
-    },
+    areaServed: [
+      { "@type": "City", name: SITE_CONFIG.address.city },
+      { "@type": "State", name: SITE_CONFIG.address.state },
+    ],
   };
 }
 
@@ -153,6 +204,9 @@ export function buildBlogPostingJsonLd(post: PublicPostDetail) {
     "@type": "BlogPosting",
     headline: post.title,
     description: post.excerpt,
+    url: `${siteUrl}/blog/${post.slug}`,
+    inLanguage: SITE_CONFIG.language,
+    articleSection: post.category,
     datePublished: post.published_at ?? post.created_at,
     dateModified: post.updated_at,
     mainEntityOfPage: `${siteUrl}/blog/${post.slug}`,

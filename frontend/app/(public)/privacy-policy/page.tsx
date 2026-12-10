@@ -52,7 +52,8 @@ export default function PrivacyPolicyPage() {
               <p>
                 Our public website provides informational service guides, blog articles, and
                 reference documents. It does not include web contact forms, public user accounts, or
-                advertising and cross-site tracking cookies.
+                advertising and cross-site tracking cookies. Aggregate, cookie-free page view counts
+                are measured via Vercel Web Analytics solely to understand public page traffic.
               </p>
               <p>
                 If you choose to reach out via the direct telephone link, WhatsApp link, or email

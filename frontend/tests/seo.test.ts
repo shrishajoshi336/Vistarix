@@ -9,15 +9,15 @@ import {
   buildPageMetadata,
   TITLE_SUFFIX,
 } from "@/lib/seo";
-import { SITE_CONFIG } from "@/lib/site-config";
+import { getSiteUrl, SITE_CONFIG } from "@/lib/site-config";
 
 describe("SEO & Structured Data", () => {
   it("keeps all static and service SEO titles <= 60 chars and descriptions <= 155 chars", () => {
     const pages = [
       {
-        title: "Vistarix Consulting Services | Bengaluru Finance & Tax",
+        title: "Vistarix Consulting Services | Bookkeeping, GST & Tax",
         absolute: true,
-        desc: 148,
+        desc: 152,
       },
       { title: "About Us in Bengaluru", absolute: false, desc: 141 },
       { title: "Accounting, GST & Tax Services in Bengaluru", absolute: false, desc: 147 },
@@ -42,16 +42,40 @@ describe("SEO & Structured Data", () => {
     }
   });
 
-  it("omits openingHours from Organization/AccountingService JSON-LD until days are confirmed", () => {
+  it("normalises SITE_URL safely even if comma-separated domains are supplied", () => {
+    const prevSiteUrl = process.env.SITE_URL;
+    const prevProdUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+    try {
+      process.env.SITE_URL = "https://vistarix.in,https://www.vistarix.in,vistarix.in";
+      process.env.VERCEL_PROJECT_PRODUCTION_URL = "www.vistarix.in";
+      expect(getSiteUrl()).toBe("https://www.vistarix.in");
+
+      delete process.env.VERCEL_PROJECT_PRODUCTION_URL;
+      expect(getSiteUrl()).toBe("https://vistarix.in");
+
+      process.env.SITE_URL = "https://www.vistarix.in/";
+      expect(getSiteUrl()).toBe("https://www.vistarix.in");
+    } finally {
+      if (prevSiteUrl === undefined) delete process.env.SITE_URL;
+      else process.env.SITE_URL = prevSiteUrl;
+      if (prevProdUrl === undefined) delete process.env.VERCEL_PROJECT_PRODUCTION_URL;
+      else process.env.VERCEL_PROJECT_PRODUCTION_URL = prevProdUrl;
+    }
+  });
+
+  it("includes WebSite, Organization, AccountingService, and 8-service OfferCatalog while omitting unconfirmed openingHours", () => {
     const jsonLd = buildOrganizationAndServiceJsonLd();
     const raw = JSON.stringify(jsonLd);
     expect(raw).not.toContain("openingHours");
+    expect(raw).toContain('"@type":"WebSite"');
+    expect(raw).toContain('"@type":"OfferCatalog"');
     expect(raw).toContain(SITE_CONFIG.phone.display);
     expect(raw).toContain(SITE_CONFIG.email.address);
     expect(raw).toContain("Bengaluru");
+    expect(SITE_CONFIG.heroLabel).toBe("Vistarix Consulting Services, Bengaluru");
   });
 
-  it("builds valid FAQPage, BreadcrumbList, BlogPosting, and OG metadata", () => {
+  it("builds valid FAQPage, BreadcrumbList, BlogPosting, and OG/robots metadata", () => {
     const faqLd = buildFaqPageJsonLd(HOME_FAQS);
     expect(faqLd["@type"]).toBe("FAQPage");
     expect(faqLd.mainEntity).toHaveLength(5);
@@ -85,5 +109,16 @@ describe("SEO & Structured Data", () => {
       eyebrow: "GST · 02",
     });
     expect(meta.alternates?.canonical).toBe("/services/gst-services");
+    expect(meta.robots).toEqual({
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-snippet": -1,
+        "max-image-preview": "large",
+        "max-video-preview": -1,
+      },
+    });
   });
 });

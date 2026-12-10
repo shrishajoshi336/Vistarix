@@ -87,13 +87,13 @@ export default function AboutPage() {
           </h2>
           <StaggerGroup className="grid grid-cols-1 gap-5 md:grid-cols-2">
             <StaggerItem className="rounded-2xl bg-gold-tile p-7 text-ink sm:p-9">
-              <p className="font-label text-xs font-semibold text-accent-ink">Our Vision</p>
+              <h3 className="font-label text-xs font-semibold text-accent-ink">Our Vision</h3>
               <p className="font-display mt-3 text-xl leading-[1.4] font-semibold text-ink sm:text-2xl">
                 {ABOUT_COPY.vision}
               </p>
             </StaggerItem>
             <StaggerItem className="card-elevated rounded-2xl border border-rule bg-ivory-raised p-7 sm:p-9">
-              <p className="font-label text-xs text-accent">Our Mission</p>
+              <h3 className="font-label text-xs text-accent">Our Mission</h3>
               <p className="font-display mt-3 text-xl leading-[1.4] font-semibold text-ink sm:text-2xl">
                 {ABOUT_COPY.mission}
               </p>

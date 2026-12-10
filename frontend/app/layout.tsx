@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import Script from "next/script";
 import type { ReactNode } from "react";
 import { MotionProvider } from "@/components/ui/MotionProvider";
+import { VercelAnalytics } from "@/components/ui/VercelAnalytics";
 import { getSiteUrl, SITE_CONFIG } from "@/lib/site-config";
 import "./globals.css";
 
@@ -56,7 +57,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: SITE_CONFIG.locale,
+    locale: SITE_CONFIG.locale.replace("-", "_"),
     siteName: SITE_CONFIG.name,
   },
   twitter: {
@@ -81,6 +82,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     >
       <body>
         <MotionProvider>{children}</MotionProvider>
+        <VercelAnalytics />
         {plausibleDomain ? (
           <Script
             defer

@@ -78,7 +78,7 @@ export function LedgerIndex({ services, defaultExpandedSlug }: LedgerIndexProps)
               </div>
 
               <div className="lg:col-span-7">
-                <div className="flex flex-wrap items-baseline gap-3">
+                <h3 className="m-0 flex flex-wrap items-baseline gap-3">
                   <Link
                     href={`/services/${service.slug}`}
                     className="font-display inline-flex items-center gap-2 text-xl font-semibold text-ink transition-colors duration-150 hover:text-accent sm:text-2xl"
@@ -89,7 +89,7 @@ export function LedgerIndex({ services, defaultExpandedSlug }: LedgerIndexProps)
                       aria-hidden="true"
                     />
                   </Link>
-                </div>
+                </h3>
                 <p className="measure mt-1.5 text-[0.96rem] leading-[1.6] text-ink-soft">
                   {service.shortDescription}
                 </p>

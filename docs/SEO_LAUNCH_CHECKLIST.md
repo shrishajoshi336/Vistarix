@@ -6,8 +6,8 @@ Complete these steps after connecting the production domain (`SITE_URL`) and con
 
 ## 1. Pre-Launch Technical Verification
 
-- [ ] Confirm `SITE_URL` and `NEXT_PUBLIC_SITE_URL` match the canonical domain (`https://...`) with no trailing slash.
-- [ ] Verify `/sitemap.xml` loads with canonical domain URLs (static pages, 8 `/services/[slug]` pages, published blog posts, and `/resources` if PDFs exist).
+- [ ] Confirm `SITE_URL` and `NEXT_PUBLIC_SITE_URL` are set to **exactly one** canonical domain URL (for example `https://www.vistarix.in` if `vistarix.in` redirects to `www`, with no trailing slash and never comma-separated).
+- [ ] Verify `/sitemap.xml` loads with clean single-host URLs (static pages, 8 `/services/[slug]` pages, published blog posts, and `/resources` if PDFs exist).
 - [ ] Verify `/robots.txt` allows `/` and disallows `/admin`, `/api`, and `/_styleguide`, and points to `<SITE_URL>/sitemap.xml`.
 - [ ] Verify `/blog/rss.xml` validates as RSS 2.0.
 - [ ] Validate Schema.org JSON-LD blocks on `/`, `/services/gst-services`, `/contact`, and a published `/blog/[slug]` article using Google's Rich Results Test / Schema Markup Validator.
@@ -49,11 +49,11 @@ Keep Name, Address, and Phone (**NAP**) **character-for-character identical** to
 
 ---
 
-## 5. Cookie-Free Analytics (Optional Plausible Setup)
+## 5. Cookie-Free Analytics (Vercel Web Analytics & Optional Plausible)
 
-1. Create a site in Plausible Analytics for your production domain.
-2. Set `NEXT_PUBLIC_PLAUSIBLE_DOMAIN=<your-domain>` in Vercel environment variables and redeploy.
-3. Tracked custom goals (already wired in `frontend/lib/analytics.ts`, zero cookies):
-   - `phone_click`
-   - `whatsapp_click`
-   - `email_click`
+1. **Vercel Web Analytics (wired in `frontend/app/layout.tsx`):**
+   - Open your project in Vercel → **Analytics** tab → click **Enable**.
+   - Deploy once so `/_vercel/insights/script.js` becomes active on `https://vistarix.in` (private `/admin/*` routes are excluded automatically via `beforeSend`).
+   - Aggregate page views and custom click goals (`phone_click`, `whatsapp_click`, `email_click` wired in `frontend/lib/analytics.ts`) operate without cookies.
+2. **Optional Plausible Analytics:**
+   - Set `NEXT_PUBLIC_PLAUSIBLE_DOMAIN=<your-domain>` in Vercel environment variables and redeploy if you also want Plausible reporting.
