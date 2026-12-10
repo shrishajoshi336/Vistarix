@@ -24,6 +24,9 @@ Complete these steps after connecting the production domain (`SITE_URL`) and con
 3. Redeploy Vercel, verify ownership in both consoles, and submit:
    - `https://<domain>/sitemap.xml`
    - `https://<domain>/blog/rss.xml`
+4. If Google Search Console initially reports **Couldn't fetch** for `/sitemap.xml`:
+   - Confirm in **Vercel → Project → Firewall / Security** that **Attack Challenge Mode** is disabled and search crawlers are not challenged.
+   - Run **URL Inspection → Test Live URL** on `https://<domain>/sitemap.xml` to verify Googlebot receives HTTP `200`, remove the stale sitemap entry, and re-submit `sitemap.xml`.
 
 ---
 

@@ -45,7 +45,7 @@ function getBackendUrl(): string {
 
 async function fetchBackendJson<T>(
   path: string,
-  options?: { tags?: string[]; revalidate?: number | false }
+  options?: { tags?: string[]; revalidate?: number | false; timeoutMs?: number }
 ): Promise<T | null> {
   try {
     const response = await fetch(`${getBackendUrl()}${path}`, {
@@ -53,7 +53,7 @@ async function fetchBackendJson<T>(
         tags: options?.tags,
         revalidate: options?.revalidate ?? 300,
       },
-      signal: AbortSignal.timeout(4000),
+      signal: AbortSignal.timeout(options?.timeoutMs ?? 4000),
     });
     if (!response.ok) {
       return null;
@@ -72,10 +72,10 @@ export async function getPublicDocuments(): Promise<PublicDocumentItem[]> {
   return data?.items ?? [];
 }
 
-export async function hasPublishedDocuments(): Promise<boolean> {
+export async function hasPublishedDocuments(timeoutMs?: number): Promise<boolean> {
   const data = await fetchBackendJson<PaginatedResponse<PublicDocumentItem>>(
     "/api/v1/documents?page=1&limit=1",
-    { tags: ["documents"], revalidate: 300 }
+    { tags: ["documents"], revalidate: 300, timeoutMs }
   );
   return (data?.total ?? 0) > 0;
 }
@@ -105,11 +105,11 @@ export async function getPublishedPostBySlug(slug: string): Promise<PublicPostDe
   });
 }
 
-export async function getPublishedPostSlugs(): Promise<
-  Array<{ slug: string; updated_at: string; published_at: string | null }>
-> {
+export async function getPublishedPostSlugs(
+  timeoutMs?: number
+): Promise<Array<{ slug: string; updated_at: string; published_at: string | null }>> {
   const data = await fetchBackendJson<
     Array<{ slug: string; updated_at: string; published_at: string | null }>
-  >("/api/v1/posts/slugs", { tags: ["posts"], revalidate: 300 });
+  >("/api/v1/posts/slugs", { tags: ["posts"], revalidate: 300, timeoutMs });
   return data ?? [];
 }

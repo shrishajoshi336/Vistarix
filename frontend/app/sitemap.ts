@@ -3,15 +3,15 @@ import { SERVICES } from "@/content/services";
 import { getPublishedPostSlugs, hasPublishedDocuments } from "@/lib/api-server";
 import { getSiteUrl } from "@/lib/site-config";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 const STATIC_LAST_MODIFIED = new Date("2026-12-10T00:00:00.000Z");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl();
   const [postSlugs, hasDocs] = await Promise.all([
-    getPublishedPostSlugs(),
-    hasPublishedDocuments(),
+    getPublishedPostSlugs(1500),
+    hasPublishedDocuments(1500),
   ]);
 
   const staticRoutes: MetadataRoute.Sitemap = [

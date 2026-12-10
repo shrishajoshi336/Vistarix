@@ -141,4 +141,28 @@ describe("SEO & Structured Data", () => {
       },
     });
   });
+
+  it("generates single-host sitemap entries excluding admin and styleguide routes", async () => {
+    const prevSiteUrl = process.env.SITE_URL;
+    const prevBackendUrl = process.env.BACKEND_URL;
+    try {
+      process.env.SITE_URL = "https://www.vistarix.in";
+      process.env.BACKEND_URL = "http://127.0.0.1:59999";
+      const { default: sitemap } = await import("@/app/sitemap");
+      const entries = await sitemap();
+      expect(entries.length).toBeGreaterThanOrEqual(16);
+      for (const entry of entries) {
+        expect(entry.url.startsWith("https://www.vistarix.in")).toBe(true);
+        expect(entry.url).not.toContain(",");
+        expect(entry.url).not.toContain("/admin");
+        expect(entry.url).not.toContain("styleguide");
+        expect(entry.lastModified).toBeInstanceOf(Date);
+      }
+    } finally {
+      if (prevSiteUrl === undefined) delete process.env.SITE_URL;
+      else process.env.SITE_URL = prevSiteUrl;
+      if (prevBackendUrl === undefined) delete process.env.BACKEND_URL;
+      else process.env.BACKEND_URL = prevBackendUrl;
+    }
+  });
 });
